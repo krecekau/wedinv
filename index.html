@@ -77,6 +77,283 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
+    /* Lock background scroll while sealed envelope cover is displayed */
+    body.envelope-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* Hide floating bottom controls while sealed envelope cover is active */
+    body.envelope-locked .floating-dock-bar,
+    body.envelope-locked #music-toggle-btn {
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+    }
+
+    /* Pause Hero entrance animations until envelope opens */
+    body.envelope-locked .hero-enter-eyebrow,
+    body.envelope-locked .hero-enter-arch,
+    body.envelope-locked .hero-enter-title {
+      animation-play-state: paused;
+      opacity: 0;
+    }
+
+    /* ==========================================================================
+       CELEBRATION PETALS, GOLD LEAF BURST & INTERACTIVE COUPLE SPARKLES
+       ========================================================================== */
+    @keyframes petalBurstFall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0) rotate(0deg) scale(0.7);
+      }
+      14% {
+        opacity: 0.95;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift-x, 30px), var(--fall-y, 520px), 0) rotate(var(--rot, 320deg)) scale(1.05);
+      }
+    }
+
+    .celebration-piece {
+      position: fixed;
+      pointer-events: none;
+      z-index: 70;
+      will-change: transform, opacity;
+      animation: petalBurstFall var(--dur, 3.2s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    @keyframes coupleHeartRise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 6px, 0) scale(0.5);
+      }
+      22% {
+        opacity: 1;
+        transform: translate3d(var(--hx, 0px), -14px, 0) scale(1.05);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--hx2, 8px), -68px, 0) scale(0.85);
+      }
+    }
+
+    .couple-tap-particle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 30;
+      will-change: transform, opacity;
+      animation: coupleHeartRise 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes coupleTapPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.035) translateY(-4px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .couple-tap-pop {
+      animation: coupleTapPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       FLOATING GLASS PILL DOCK (Bottom Quick Navigation)
+       ========================================================================== */
+    .floating-dock-bar {
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(197, 164, 103, 0.62);
+      box-shadow: 0 12px 30px -10px rgba(58, 51, 44, 0.16),
+                  0 2px 8px -2px rgba(197, 164, 103, 0.18);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dock-tab {
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    }
+
+    .dock-tab.is-active {
+      background-color: rgba(197, 164, 103, 0.2);
+      color: #8A672F;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE 3D WAX-SEAL ENVELOPE COVER ("BUKA SURAT")
+       ========================================================================== */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #EFEAE1;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 520px) {
+      .envelope-overlay {
+        padding: 20px 0;
+        background-image: radial-gradient(circle at 50% 20%, #F5F0E6 0%, #E6DFD3 100%);
+      }
+    }
+
+    .envelope-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      max-height: 100dvh;
+      background: linear-gradient(165deg, #FAF7F2 0%, #F3ECE0 52%, #EAE0D0 100%);
+      overflow: hidden;
+      perspective: 1400px;
+      box-shadow:
+        0 28px 70px -15px rgba(58, 51, 44, 0.25),
+        0 0 0 1px rgba(197, 164, 103, 0.4);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 520px) {
+      .envelope-stage {
+        max-width: 412px;
+        height: calc(100dvh - 40px);
+        max-height: 844px;
+        border-radius: 28px;
+      }
+    }
+
+    /* Inner Letter Card Peeking & Sliding Out When Opened */
+    .envelope-letter-card {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      top: 16%;
+      bottom: 14%;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FAF7F2 100%);
+      border: 1px solid rgba(197, 164, 103, 0.65);
+      box-shadow: 0 12px 35px -8px rgba(58, 51, 44, 0.16);
+      transform: translateY(18px) scale(0.96);
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
+    }
+
+    .envelope-letter-card::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 0.75px solid rgba(197, 164, 103, 0.4);
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    .envelope-overlay.is-opening .envelope-letter-card {
+      transform: translateY(-64px) scale(1.03);
+    }
+
+    /* Side & Bottom Folded Envelope Pockets */
+    .envelope-pocket-sides {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      filter: drop-shadow(0 -4px 14px rgba(58, 51, 44, 0.08));
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+                  opacity 0.75s ease 0.35s;
+    }
+
+    .envelope-overlay.is-opening .envelope-pocket-sides {
+      transform: translateY(55px);
+      opacity: 0;
+    }
+
+    /* 3D Hinged Top Triangular Envelope Flap */
+    .envelope-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54%;
+      z-index: 30;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transform: rotateX(0deg);
+      filter: drop-shadow(0 10px 22px rgba(58, 51, 44, 0.14));
+      transition: transform 0.9s cubic-bezier(0.32, 0.02, 0.22, 1),
+                  opacity 0.55s ease 0.45s;
+      pointer-events: none;
+    }
+
+    .envelope-overlay.is-opening .envelope-top-flap {
+      transform: rotateX(178deg);
+      z-index: 5;
+      opacity: 0;
+    }
+
+    /* Embossed Antique Gold Wax Seal */
+    @keyframes waxSealHalo {
+      0%, 100% {
+        box-shadow:
+          0 10px 24px -4px rgba(138, 103, 47, 0.48),
+          inset 0 2px 5px rgba(255, 248, 228, 0.65),
+          inset 0 -3px 7px rgba(116, 82, 31, 0.55),
+          0 0 0 0 rgba(197, 164, 103, 0.42);
+      }
+      50% {
+        box-shadow:
+          0 12px 28px -4px rgba(138, 103, 47, 0.55),
+          inset 0 2px 5px rgba(255, 248, 228, 0.65),
+          inset 0 -3px 7px rgba(116, 82, 31, 0.55),
+          0 0 0 11px rgba(197, 164, 103, 0);
+      }
+    }
+
+    .wax-seal-btn {
+      background: radial-gradient(circle at 32% 28%, #E6CC96 0%, #C5A467 48%, #9B783B 88%, #85632B 100%);
+      animation: waxSealHalo 3s ease-in-out infinite;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.35s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.94);
+    }
+
+    .envelope-overlay.is-opening .wax-seal-btn {
+      transform: scale(1.22);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .envelope-front-copy {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.45s ease;
+    }
+
+    .envelope-overlay.is-opening .envelope-front-copy {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+
     /* Main 390px Mobile-First Stationery Sheet (centers gracefully on tablet/desktop) */
     .stationery-sheet {
       background-color: var(--bg-ivory);
@@ -127,16 +404,27 @@
     /* Antique Metallic Gold Foil Shimmer Text */
     .gold-foil-text {
       background: linear-gradient(
-        135deg,
+        120deg,
         #8F6D34 0%,
-        #C5A467 32%,
-        #DFC48C 52%,
-        #A88346 76%,
+        #C5A467 28%,
+        #EAD4A2 48%,
+        #C5A467 66%,
         #8A672F 100%
       );
+      background-size: 220% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      animation: goldShimmerSweep 6.5s ease-in-out infinite;
+    }
+
+    @keyframes goldShimmerSweep {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
     }
 
     /* Double-Hairline Luxury Stationery Card Border */
@@ -144,6 +432,8 @@
       position: relative;
       background: linear-gradient(180deg, rgba(255, 253, 249, 0.96) 0%, rgba(250, 247, 242, 0.92) 100%);
       border: 1px solid rgba(197, 164, 103, 0.65);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .double-gold-card::after {
@@ -158,6 +448,94 @@
     /* Gentle Warm Paper Tone on Embedded Map Preview */
     .stationery-map-iframe {
       filter: sepia(0.08) saturate(0.96) contrast(1.02);
+    }
+
+    /* Elegant Hero Entrance Choreography */
+    @keyframes heroFadeDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroArchUnveil {
+      0% {
+        opacity: 0;
+        transform: scale(0.96) translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes heroTitleReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(16px);
+        letter-spacing: 0.07em;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 0.02em;
+      }
+    }
+
+    @keyframes coupleGentleFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .hero-enter-eyebrow {
+      animation: heroFadeDown 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-enter-arch {
+      animation: heroArchUnveil 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+    }
+
+    .hero-enter-title {
+      animation: heroTitleReveal 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+    }
+
+    .couple-gentle-float {
+      will-change: transform;
+      animation: coupleGentleFloat 5.6s ease-in-out 1.4s infinite;
+    }
+
+    /* Floating Golden Foil & Blush Petal Motes */
+    @keyframes ambientMoteFloat {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.85);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.65;
+      }
+      80% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translate3d(14px, -115px, 0) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .ambient-mote {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: ambientMoteFloat var(--dur, 11s) ease-in-out var(--delay, 0s) infinite;
     }
 
     /* Gentle Ambient Breeze Sway on Corner Botanicals */
@@ -214,17 +592,35 @@
       animation: scrollLinePulse 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
     }
 
-    /* Scroll-Triggered Fade & Rise Motion */
+    /* Scroll-Triggered Fade & Rise Motion with Stagger Support */
     .reveal-up {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(22px) scale(0.985);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal-up.is-visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.38s; }
+
+    /* Soft Halo Pulse on Timeline Milestone Dots */
+    @keyframes dotHaloPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(197, 164, 103, 0.32);
+      }
+      50% {
+        box-shadow: 0 0 0 5px rgba(197, 164, 103, 0);
+      }
+    }
+
+    .timeline-dot-halo {
+      animation: dotHaloPulse 3.2s ease-in-out infinite;
     }
 
     /* Music Equalizer Bars Animation */
@@ -235,10 +631,18 @@
     .music-playing .eq-1 { animation: eqBar 0.9s ease-in-out infinite; }
     .music-playing .eq-2 { animation: eqBar 0.7s ease-in-out 0.2s infinite; }
     .music-playing .eq-3 { animation: eqBar 1.0s ease-in-out 0.35s infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 
-<body>
+<body class="envelope-locked">
   <!-- Global SVG Filters: Soft Hand-Painted Watercolor Pigment Edges & Metallic Gold Gradient -->
   <svg class="pointer-events-none fixed w-0 h-0 overflow-hidden" aria-hidden="true">
     <defs>
@@ -263,9 +667,193 @@
   <div class="cotton-paper-grain" aria-hidden="true"></div>
 
   <!-- ========================================================================
+       COVER SCREEN: INTERACTIVE WAX-SEAL ENVELOPE ("BUKA SURAT")
+       ======================================================================== -->
+  <div
+    id="envelope-cover"
+    class="envelope-overlay select-none"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Holy Matrimony Invitation Cover — Kevin & Lala"
+  >
+    <div id="envelope-stage" class="envelope-stage flex flex-col items-center justify-between">
+      <!-- Outer Double-Hairline Gold Frame on Envelope -->
+      <div class="pointer-events-none absolute inset-3.5 rounded-[22px] border border-antiqueGold/45 z-30" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-[19px] rounded-[18px] border-[0.75px] border-antiqueGold/25 z-30" aria-hidden="true"></div>
+
+      <!-- Inner Stationery Card Peek (Slides Upward When Envelope Opens) -->
+      <div class="envelope-letter-card flex flex-col items-center justify-start pt-10 px-6 text-center" aria-hidden="true">
+        <p class="font-eyebrow text-[9.5px] uppercase tracking-[0.26em] text-deepGold/80">
+          Holy Matrimony
+        </p>
+        <p class="mt-2 font-display italic text-[32px] text-espresso/85">
+          Kevin &amp; Lala
+        </p>
+        <div class="mt-2 h-[0.75px] w-14 bg-antiqueGold/50"></div>
+      </div>
+
+      <!-- Side & Bottom Folded Watercolor Paper Envelope Pockets -->
+      <svg
+        viewBox="0 0 400 844"
+        preserveAspectRatio="none"
+        class="envelope-pocket-sides w-full h-full"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="env-left-fold" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#EFE7D8" />
+            <stop offset="100%" stop-color="#F8F3EA" />
+          </linearGradient>
+          <linearGradient id="env-right-fold" x1="100%" y1="50%" x2="0%" y2="50%">
+            <stop offset="0%" stop-color="#EDE4D4" />
+            <stop offset="100%" stop-color="#F8F3EA" />
+          </linearGradient>
+          <linearGradient id="env-bottom-fold" x1="50%" y1="100%" x2="50%" y2="0%">
+            <stop offset="0%" stop-color="#F5EFE4" />
+            <stop offset="75%" stop-color="#FAF7F2" />
+            <stop offset="100%" stop-color="#FFFDF9" />
+          </linearGradient>
+        </defs>
+
+        <!-- Left Triangular Side Flap -->
+        <polygon points="0,330 205,470 0,844" fill="url(#env-left-fold)" />
+        <line x1="0" y1="330" x2="205" y2="470" stroke="#C5A467" stroke-width="0.9" stroke-opacity="0.45" />
+
+        <!-- Right Triangular Side Flap -->
+        <polygon points="400,330 195,470 400,844" fill="url(#env-right-fold)" />
+        <line x1="400" y1="330" x2="195" y2="470" stroke="#C5A467" stroke-width="0.9" stroke-opacity="0.45" />
+
+        <!-- Bottom Envelope Pocket -->
+        <polygon points="0,844 200,435 400,844" fill="url(#env-bottom-fold)" />
+        <polyline
+          points="0,844 200,435 400,844"
+          fill="none"
+          stroke="#C5A467"
+          stroke-width="1.2"
+          stroke-opacity="0.65"
+        />
+      </svg>
+
+      <!-- 3D Hinged Top Triangular Envelope Flap -->
+      <div id="envelope-top-flap" class="envelope-top-flap">
+        <svg viewBox="0 0 400 460" preserveAspectRatio="none" class="w-full h-full" aria-hidden="true">
+          <defs>
+            <linearGradient id="env-top-flap-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#FAF7F2" />
+              <stop offset="65%" stop-color="#F6EFE3" />
+              <stop offset="100%" stop-color="#EDE3D2" />
+            </linearGradient>
+          </defs>
+          <!-- Top Triangular Flap Shape -->
+          <polygon points="0,0 400,0 200,430" fill="url(#env-top-flap-grad)" />
+          <!-- Antique Gold Foil Edge Trim -->
+          <polyline
+            points="0,0 200,430 400,0"
+            fill="none"
+            stroke="#C5A467"
+            stroke-width="1.35"
+            stroke-opacity="0.78"
+          />
+          <polyline
+            points="10,0 200,414 390,0"
+            fill="none"
+            stroke="#C5A467"
+            stroke-width="0.65"
+            stroke-opacity="0.42"
+          />
+        </svg>
+
+        <!-- Watercolor Botanical Sprig & Eyebrow Title on Upper Flap -->
+        <div class="envelope-front-copy absolute inset-x-0 top-11 flex flex-col items-center text-center px-6">
+          <!-- Delicate Mini Watercolor Rose & Eucalyptus Crest -->
+          <svg viewBox="0 0 96 36" fill="none" class="w-20 h-8 mb-2.5" aria-hidden="true">
+            <g filter="url(#watercolor-bleed)">
+              <ellipse cx="26" cy="20" rx="11" ry="4.5" transform="rotate(-16 26 20)" fill="#A6BCAA" fill-opacity="0.72" />
+              <ellipse cx="70" cy="20" rx="11" ry="4.5" transform="rotate(16 70 20)" fill="#A6BCAA" fill-opacity="0.72" />
+              <circle cx="38" cy="18" r="6.5" fill="#A7C2D9" fill-opacity="0.72" />
+              <circle cx="58" cy="18" r="6.5" fill="#A7C2D9" fill-opacity="0.72" />
+              <circle cx="48" cy="17" r="8.5" fill="#ECC5C8" fill-opacity="0.88" />
+              <circle cx="48" cy="17" r="4" fill="#DFA3A9" fill-opacity="0.75" />
+            </g>
+          </svg>
+          <p class="font-eyebrow text-[10.5px] font-medium uppercase tracking-[0.26em] text-espresso/85">
+            Holy Matrimony Invitation
+          </p>
+        </div>
+      </div>
+
+      <!-- CENTERPIECE EMBOSSED ANTIQUE GOLD WAX SEAL BUTTON -->
+      <div class="relative z-40 mt-[45dvh] sm:mt-[380px] flex flex-col items-center">
+        <button
+          id="open-envelope-btn"
+          type="button"
+          aria-label="Open invitation envelope"
+          class="wax-seal-btn relative w-[86px] h-[86px] rounded-full flex items-center justify-center cursor-pointer focus:outline-none"
+        >
+          <!-- Organic Wax Rim & Embossed Inner Ring -->
+          <span class="absolute inset-1.5 rounded-full border border-[#FFF6DE]/65 pointer-events-none"></span>
+          <span class="absolute inset-2.5 rounded-full border-[0.75px] border-[#785722]/45 pointer-events-none"></span>
+          <span class="font-display text-[24px] font-semibold tracking-[0.04em] text-[#FFF9EB] drop-shadow-[0_1px_1px_rgba(92,64,20,0.65)]">
+            K<span class="italic font-normal text-[20px] mx-0.5">&amp;</span>L
+          </span>
+        </button>
+      </div>
+
+      <!-- LOWER POCKET INVITATION CALLIGRAPHY & OPEN BUTTON -->
+      <div class="envelope-front-copy relative z-30 w-full px-7 pb-10 pt-2 text-center flex flex-col items-center">
+        <p class="font-editorial italic text-[12.5px] text-espressoMuted">
+          You are cordially invited to the wedding of
+        </p>
+
+        <h2 class="mt-1 font-display text-[36px] sm:text-[40px] leading-[1.06] font-medium tracking-[0.02em]">
+          <span class="gold-foil-text">Kevin</span>
+          <span class="font-display italic font-normal text-antiqueGold mx-1.5 text-[34px]">&amp;</span>
+          <span class="gold-foil-text">Lala</span>
+        </h2>
+
+        <p class="mt-1 font-eyebrow text-[9.5px] uppercase tracking-[0.22em] text-espressoMuted">
+          Saturday, 19 December 2026
+        </p>
+
+        <!-- Static Guest Plaque -->
+        <div class="mt-3 px-4 py-2 rounded-2xl bg-ivoryCard/88 border border-antiqueGold/45 shadow-sm max-w-[276px] w-full">
+          <p class="font-editorial italic text-[11px] text-espressoMuted">
+            Dear,
+          </p>
+          <p class="mt-0.5 font-display text-[19px] font-semibold leading-snug text-espresso">
+            Our Beloved Guest
+          </p>
+        </div>
+
+        <!-- Thumb-Friendly "Open Invitation" Pill Button -->
+        <button
+          id="open-envelope-pill"
+          type="button"
+          class="mt-3.5 min-h-[42px] px-7 py-2 rounded-full bg-ivoryCard/95 hover:bg-powderBlue/30 active:scale-95 border border-antiqueGold shadow-stationery font-editorial text-[13.5px] font-medium tracking-[0.04em] text-espresso transition-all inline-flex items-center gap-2 cursor-pointer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4 stroke-deepGold" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2.5" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          <span>Open Invitation</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
        MOBILE-FIRST LUXURY WATERCOLOR STATIONERY SUITE (390×844px Optimized)
        ======================================================================== -->
   <main class="stationery-sheet shadow-2xl">
+    <!-- Subtle Floating Golden Foil & Blush Petal Motes -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden z-10" aria-hidden="true">
+      <span class="ambient-mote w-1.5 h-1.5 bg-antiqueGold/45" style="left: 16%; top: 24%; --dur: 10s; --delay: 0s;"></span>
+      <span class="ambient-mote w-2 h-2 bg-blushPink/55" style="left: 82%; top: 29%; --dur: 12s; --delay: 2.2s;"></span>
+      <span class="ambient-mote w-1 h-1 bg-antiqueGold/55" style="left: 26%; top: 48%; --dur: 11s; --delay: 4s;"></span>
+      <span class="ambient-mote w-1.5 h-1.5 bg-powderBlue/50" style="left: 74%; top: 56%; --dur: 13s; --delay: 1.5s;"></span>
+      <span class="ambient-mote w-1.5 h-1.5 bg-antiqueGold/40" style="left: 20%; top: 76%; --dur: 11.5s; --delay: 3.1s;"></span>
+      <span class="ambient-mote w-2 h-2 bg-blushPink/45" style="left: 84%; top: 82%; --dur: 12.5s; --delay: 5s;"></span>
+    </div>
 
     <!-- ======================================================================
          1. HERO SECTION (ABOVE THE FOLD — FITS 390×844px VIEWPORT GRACEFULLY)
@@ -417,7 +1005,7 @@
       </div>
 
       <!-- 1A. EYEBROW HEADER (Exact Required On-Screen Text) -->
-      <header class="relative z-20 text-center pt-5">
+      <header class="relative z-20 text-center pt-5 hero-enter-eyebrow">
         <p class="font-eyebrow text-[11px] sm:text-xs font-medium uppercase tracking-[0.25em] text-espresso/85">
           Holy Matrimony Invitation
         </p>
@@ -429,7 +1017,7 @@
       </header>
 
       <!-- 1B. DELICATE GOLD-FOIL ARCH FRAMING THE FULL-BODY CHIBI COUPLE -->
-      <div class="relative z-20 w-full max-w-[318px] flex-1 max-h-[435px] my-1.5 flex items-end justify-center">
+      <div class="relative z-20 w-full max-w-[318px] flex-1 max-h-[435px] my-1.5 flex items-end justify-center hero-enter-arch">
         <!-- Thin Double-Hairline Antique Gold-Foil Arch SVG -->
         <svg
           viewBox="0 0 320 440"
@@ -467,12 +1055,14 @@
             <path d="M 0 -6 L 4.5 0 L 0 6 L -4.5 0 Z" fill="#FAF7F2" stroke="#C5A467" stroke-width="1" />
             <circle cx="0" cy="0" r="1.4" fill="#C5A467" />
           </g>
-          <!-- Grounding Baseline Hairline -->
-          <line x1="12" y1="428" x2="308" y2="428" stroke="#C5A467" stroke-width="0.9" stroke-opacity="0.75" />
         </svg>
 
-        <!-- CENTERPIECE COUPLE ARTWORK -->
-        <div class="relative z-10 w-[88%] h-[93%] flex items-end justify-center pb-2.5">
+        <!-- CENTERPIECE COUPLE ARTWORK (Tap for Sparkles & Hearts) -->
+        <div
+          id="hero-couple-stage"
+          title="Tap Kevin & Lala"
+          class="relative z-10 w-[88%] h-[93%] flex items-end justify-center pb-2.5 cursor-pointer"
+        >
           <script>
             window.handleCoupleImgError = function (img) {
               var fallbacks = [
@@ -500,7 +1090,7 @@
             alt="Kevin and Lala hand-painted watercolor chibi couple illustration"
             fetchpriority="high"
             decoding="async"
-            class="w-full h-full object-contain object-bottom watercolor-couple-blend transition-opacity duration-700"
+            class="w-full h-full object-contain object-bottom watercolor-couple-blend couple-gentle-float transition-opacity duration-700"
             onerror="window.handleCoupleImgError(this)"
           />
 
@@ -755,7 +1345,7 @@
       </div>
 
       <!-- 1C. COUPLE HERO NAMES ("Kevin & Lala"), FULL NAMES & SUBTLE ANIMATED SCROLL INDICATOR -->
-      <div class="relative z-20 text-center pb-1">
+      <div class="relative z-20 text-center pb-1 hero-enter-title">
         <h1 class="font-display text-[44px] sm:text-[48px] leading-[1.06] font-medium tracking-[0.02em] text-espresso">
           <span class="gold-foil-text">Kevin</span>
           <span class="font-display italic font-normal text-antiqueGold mx-1.5 text-[42px] sm:text-[46px]">&amp;</span>
@@ -1000,9 +1590,9 @@
           ></div>
 
           <!-- Milestone 1: High School First Meeting -->
-          <div class="relative">
+          <div class="relative reveal-up reveal-delay-1">
             <span
-              class="absolute -left-7 top-1 w-6 h-6 rounded-full bg-ivoryCard border border-antiqueGold flex items-center justify-center shadow-sm"
+              class="timeline-dot-halo absolute -left-7 top-1 w-6 h-6 rounded-full bg-ivoryCard border border-antiqueGold flex items-center justify-center shadow-sm"
               aria-hidden="true"
             >
               <span class="w-2.5 h-2.5 rounded-full bg-blushPink"></span>
@@ -1019,9 +1609,9 @@
           </div>
 
           <!-- Milestone 2: 10 Years Growing Together -->
-          <div class="relative">
+          <div class="relative reveal-up reveal-delay-2">
             <span
-              class="absolute -left-7 top-1 w-6 h-6 rounded-full bg-ivoryCard border border-antiqueGold flex items-center justify-center shadow-sm"
+              class="timeline-dot-halo absolute -left-7 top-1 w-6 h-6 rounded-full bg-ivoryCard border border-antiqueGold flex items-center justify-center shadow-sm"
               aria-hidden="true"
             >
               <span class="w-2.5 h-2.5 rounded-full bg-powderBlue"></span>
@@ -1038,9 +1628,9 @@
           </div>
 
           <!-- Milestone 3: The Deal to Marriage -->
-          <div class="relative">
+          <div class="relative reveal-up reveal-delay-3">
             <span
-              class="absolute -left-7 top-1 w-6 h-6 rounded-full bg-ivoryCard border border-antiqueGold flex items-center justify-center shadow-sm"
+              class="timeline-dot-halo absolute -left-7 top-1 w-6 h-6 rounded-full bg-ivoryCard border border-antiqueGold flex items-center justify-center shadow-sm"
               aria-hidden="true"
             >
               <span class="w-2.5 h-2.5 rotate-45 bg-antiqueGold"></span>
@@ -1217,20 +1807,71 @@
       </div>
 
       <!-- Delicate Stationery Colophon Footer -->
-      <footer class="pt-2 text-center reveal-up">
+      <footer class="pt-2 pb-10 text-center reveal-up">
         <p class="font-display italic text-[20px] text-deepGold">
           Kevin &amp; Lala
         </p>
-        <p class="mt-1 font-eyebrow text-[9.5px] uppercase tracking-[0.22em] text-espressoMuted/75">
+        <p class="mt-1 font-eyebrow text-[9.5px] uppercase tracking-[0.22em] text-espressoMuted/75 select-none">
           19 . 12 . 2026
         </p>
       </footer>
     </section>
 
     <!-- ======================================================================
+         FLOATING GLASS PILL DOCK (Quick Bottom Navigation)
+         ====================================================================== -->
+    <nav
+      id="floating-dock"
+      aria-label="Invitation sections"
+      class="floating-dock-bar fixed bottom-[max(1.15rem,env(safe-area-inset-bottom))] left-4 right-[66px] sm:left-1/2 sm:right-auto sm:-translate-x-[calc(50%+26px)] sm:w-[296px] z-50 h-[42px] px-1.5 rounded-full flex items-center justify-between gap-0.5"
+    >
+      <a
+        href="#hero"
+        data-dock-target="hero"
+        class="dock-tab is-active flex-1 h-[32px] rounded-full flex items-center justify-center font-eyebrow text-[9px] uppercase tracking-[0.14em] text-espressoMuted hover:text-deepGold"
+      >
+        Couple
+      </a>
+      <a
+        href="#event-details"
+        data-dock-target="event-details"
+        class="dock-tab flex-1 h-[32px] rounded-full flex items-center justify-center font-eyebrow text-[9px] uppercase tracking-[0.14em] text-espressoMuted hover:text-deepGold"
+      >
+        Event
+      </a>
+      <a
+        href="#our-story"
+        data-dock-target="our-story"
+        class="dock-tab flex-1 h-[32px] rounded-full flex items-center justify-center font-eyebrow text-[9px] uppercase tracking-[0.14em] text-espressoMuted hover:text-deepGold"
+      >
+        Story
+      </a>
+      <a
+        href="#wedding-gift"
+        data-dock-target="wedding-gift"
+        class="dock-tab flex-1 h-[32px] rounded-full flex items-center justify-center font-eyebrow text-[9px] uppercase tracking-[0.14em] text-espressoMuted hover:text-deepGold"
+      >
+        Gift
+      </a>
+    </nav>
+
+    <!-- ======================================================================
          DISCREET FLOATING MUSIC TOGGLE ICON (Bottom-Right Corner)
          ====================================================================== -->
-    <audio id="wedding-bgm" src="https://files.catbox.moe/nmkxz9.mp3" loop playsinline preload="metadata"></audio>
+    <audio id="wedding-bgm" src="https://files.catbox.moe/nmkxz9.mp3" autoplay loop playsinline preload="auto"></audio>
+    <script>
+      // Immediate inline autoplay attempt before DOMContentLoaded
+      (function () {
+        var audio = document.getElementById('wedding-bgm');
+        if (audio) {
+          audio.volume = 0.75;
+          var p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () {});
+          }
+        }
+      })();
+    </script>
 
     <button
       id="music-toggle-btn"
@@ -1238,7 +1879,7 @@
       aria-label="Toggle wedding background music"
       aria-pressed="false"
       title="Play / Pause Music"
-      class="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-50 w-11 h-11 rounded-full bg-ivoryCard/95 backdrop-blur-md border border-antiqueGold shadow-stationery flex items-center justify-center text-deepGold hover:bg-powderBlue/25 active:scale-95 transition-all cursor-pointer"
+      class="fixed bottom-[max(1.15rem,env(safe-area-inset-bottom))] right-4 sm:right-[calc(50%-188px)] z-50 w-[42px] h-[42px] rounded-full bg-ivoryCard/95 backdrop-blur-md border border-antiqueGold shadow-stationery flex items-center justify-center text-deepGold hover:bg-powderBlue/25 active:scale-95 transition-all cursor-pointer"
     >
       <!-- Musical Note Icon (Shown when Paused) -->
       <svg id="music-icon-paused" viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="#9E7D43" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1285,146 +1926,125 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       /* ----------------------------------------------------------------------
-         1. SCROLL-TRIGGERED FADE & RISE REVEAL ANIMATION
+         1. SCROLL-TRIGGERED FADE & RISE ANIMATIONS
          ---------------------------------------------------------------------- */
-      const revealElements = document.querySelectorAll('.reveal-up');
+      const revealEls = document.querySelectorAll('.reveal-up');
       if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
+        const revealObserver = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
                 entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
+                revealObserver.unobserve(entry.target);
               }
             });
           },
           { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
         );
-        revealElements.forEach((el) => observer.observe(el));
+        revealEls.forEach((el) => revealObserver.observe(el));
       } else {
-        revealElements.forEach((el) => el.classList.add('is-visible'));
+        revealEls.forEach((el) => el.classList.add('is-visible'));
       }
 
       /* ----------------------------------------------------------------------
-         2. CUSTOM NON-BLOCKING TOAST NOTIFICATION HELPER
+         2. LIVE COUNTDOWN TIMER (Saturday, 19 December 2026 at 10:00 AM WIB)
          ---------------------------------------------------------------------- */
-      const toastEl = document.getElementById('stationery-toast');
-      const toastMsgEl = document.getElementById('toast-message');
-      const toastGcalLink = document.getElementById('toast-gcal-link');
-      let toastTimeout = null;
-
-      function showToast(message, showGoogleCal = false) {
-        toastMsgEl.textContent = message;
-        if (showGoogleCal) {
-          toastGcalLink.classList.remove('hidden');
-          toastEl.classList.remove('pointer-events-none');
-        } else {
-          toastGcalLink.classList.add('hidden');
-          toastEl.classList.add('pointer-events-none');
-        }
-        toastEl.classList.remove('opacity-0', '-translate-y-3');
-        toastEl.classList.add('opacity-100', 'translate-y-0');
-
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          toastEl.classList.add('opacity-0', '-translate-y-3');
-          toastEl.classList.remove('opacity-100', 'translate-y-0');
-          toastEl.classList.add('pointer-events-none');
-        }, showGoogleCal ? 5500 : 3400);
-      }
-
-      /* ----------------------------------------------------------------------
-         3. LIVE COUNTDOWN TIMER TO SATURDAY, 19 DECEMBER 2026 10:00 AM WIB (+07:00)
-         ---------------------------------------------------------------------- */
-      const targetTimestamp = new Date('2026-12-19T10:00:00+07:00').getTime();
-      const daysEl = document.getElementById('cd-days');
-      const hoursEl = document.getElementById('cd-hours');
-      const minutesEl = document.getElementById('cd-minutes');
-      const secondsEl = document.getElementById('cd-seconds');
-
-      function padZero(num) {
-        return String(Math.max(0, num)).padStart(2, '0');
-      }
+      const targetWeddingTime = new Date('2026-12-19T10:00:00+07:00').getTime();
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMinutes = document.getElementById('cd-minutes');
+      const cdSeconds = document.getElementById('cd-seconds');
 
       function updateCountdown() {
         const now = Date.now();
-        const diff = targetTimestamp - now;
+        const diff = Math.max(0, targetWeddingTime - now);
 
-        if (diff <= 0) {
-          daysEl.textContent = '00';
-          hoursEl.textContent = '00';
-          minutesEl.textContent = '00';
-          secondsEl.textContent = '00';
-          return;
-        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
 
-        const totalSeconds = Math.floor(diff / 1000);
-        const days = Math.floor(totalSeconds / 86400);
-        const hours = Math.floor((totalSeconds % 86400) / 3600);
-        const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const seconds = totalSeconds % 60;
-
-        daysEl.textContent = padZero(days);
-        hoursEl.textContent = padZero(hours);
-        minutesEl.textContent = padZero(minutes);
-        secondsEl.textContent = padZero(seconds);
+        if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
+        if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
+        if (cdMinutes) cdMinutes.textContent = String(minutes).padStart(2, '0');
+        if (cdSeconds) cdSeconds.textContent = String(seconds).padStart(2, '0');
       }
 
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
       /* ----------------------------------------------------------------------
-         4. ADD TO CALENDAR (.ICS DOWNLOAD + GOOGLE CALENDAR OPTION)
+         3. STATIONERY TOAST NOTIFICATION HELPER
          ---------------------------------------------------------------------- */
-      const btnAddCalendar = document.getElementById('btn-add-calendar');
-      btnAddCalendar.addEventListener('click', () => {
-        try {
-          const icsContent = [
-            'BEGIN:VCALENDAR',
-            'VERSION:2.0',
-            'PRODID:-//Kevin & Lala//Holy Matrimony Invitation//EN',
-            'CALSCALE:GREGORIAN',
-            'METHOD:PUBLISH',
-            'BEGIN:VEVENT',
-            'UID:kevin-lala-holy-matrimony-20261219@weddinginvite.local',
-            'DTSTAMP:20261213T080000Z',
-            'DTSTART:20261219T030000Z',
-            'DTEND:20261219T050000Z',
-            'SUMMARY:Holy Matrimony of Kevin & Lala',
-            'DESCRIPTION:We joyfully invite you to witness and bless the Holy Matrimony of Kevin & Lala at GBI Pondok Gede Plaza (Ruko Pondok Gede Plaza Blok E No. 23-25). Google Maps: https://maps.app.goo.gl/ihXHdJmv7n5Us6mk9?g_st=ic',
-            'LOCATION:GBI Pondok Gede Plaza, Ruko Pondok Gede Plaza Blok E No. 23-25, Jl. Raya Pondok Gede No. 2, Jatiwaringin, Bekasi',
-            'URL:https://maps.app.goo.gl/ihXHdJmv7n5Us6mk9?g_st=ic',
-            'STATUS:CONFIRMED',
-            'END:VEVENT',
-            'END:VCALENDAR',
-          ].join('\r\n');
+      const toastEl = document.getElementById('stationery-toast');
+      const toastMsgEl = document.getElementById('toast-message');
+      const toastGcalLink = document.getElementById('toast-gcal-link');
+      let toastTimer = null;
 
-          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = url;
-          link.setAttribute('download', 'Kevin-and-Lala-Holy-Matrimony.ics');
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          setTimeout(() => URL.revokeObjectURL(url), 10000);
-
-          showToast('Calendar invite downloaded for 19 December 2026.', true);
-        } catch (err) {
-          showToast('Save the date: Saturday, 19 December 2026 at 10:00 AM WIB.', true);
+      function showToast(message, showGcal = false) {
+        if (!toastEl || !toastMsgEl) return;
+        toastMsgEl.textContent = message;
+        if (toastGcalLink) {
+          toastGcalLink.classList.toggle('hidden', !showGcal);
         }
-      });
+        toastEl.classList.remove('opacity-0', '-translate-y-3', 'pointer-events-none');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', '-translate-y-3', 'pointer-events-none');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, showGcal ? 4800 : 2800);
+      }
 
       /* ----------------------------------------------------------------------
-         5. WEDDING BACKGROUND MUSIC (Autoplay on Open + Instant Mobile Unlock)
+         4. ADD TO CALENDAR (.ICS DOWNLOAD + GOOGLE CALENDAR OPTION)
+         ---------------------------------------------------------------------- */
+      const addCalendarBtn = document.getElementById('btn-add-calendar');
+      if (addCalendarBtn) {
+        addCalendarBtn.addEventListener('click', () => {
+          try {
+            const icsContent = [
+              'BEGIN:VCALENDAR',
+              'VERSION:2.0',
+              'PRODID:-//Kevin & Lala//Holy Matrimony Invitation//EN',
+              'CALSCALE:GREGORIAN',
+              'BEGIN:VEVENT',
+              'DTSTART:20261219T030000Z',
+              'DTEND:20261219T050000Z',
+              'SUMMARY:Holy Matrimony of Kevin & Lala',
+              'DESCRIPTION:Holy Matrimony of Kevin Seagal Kristian & Lala Berlianty Waruwu at GBI Pondok Gede Plaza (Ruko Pondok Gede Plaza Blok E No. 23-25).',
+              'LOCATION:GBI Pondok Gede Plaza, Ruko Pondok Gede Plaza Blok E No. 23-25, Jl. Raya Pondok Gede No. 2, Jatiwaringin, Bekasi',
+              'END:VEVENT',
+              'END:VCALENDAR',
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Kevin-Lala-Holy-Matrimony.ics';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          } catch (err) {
+            // Fallback to Google Calendar link in toast
+          }
+          showToast('Calendar file downloaded.', true);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         5. BACKGROUND MUSIC PLAYER & AUTOPLAY UNLOCKER
          ---------------------------------------------------------------------- */
       const CUSTOM_SONG_URL = 'https://files.catbox.moe/nmkxz9.mp3';
-
       const bgmAudio = document.getElementById('wedding-bgm');
       const musicBtn = document.getElementById('music-toggle-btn');
       const iconPaused = document.getElementById('music-icon-paused');
       const iconPlaying = document.getElementById('music-icon-playing');
-      let isPlaying = false;
+
+      let isPlaying = Boolean(bgmAudio && !bgmAudio.paused);
       let userManuallyPaused = false;
       let fallbackAudioCtx = null;
       let fallbackTimer = null;
@@ -1432,32 +2052,50 @@
       function setMusicUI(playing) {
         isPlaying = playing;
         if (!musicBtn) return;
-        musicBtn.setAttribute('aria-pressed', String(playing));
-        if (playing) {
-          iconPaused.classList.add('hidden');
-          iconPlaying.classList.remove('hidden');
-          iconPlaying.classList.add('flex', 'music-playing');
-        } else {
-          iconPaused.classList.remove('hidden');
-          iconPlaying.classList.add('hidden');
-          iconPlaying.classList.remove('flex', 'music-playing');
+        musicBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        musicBtn.classList.toggle('music-playing', playing);
+        if (iconPaused) iconPaused.classList.toggle('hidden', playing);
+        if (iconPlaying) {
+          iconPlaying.classList.toggle('hidden', !playing);
+          iconPlaying.classList.toggle('flex', playing);
         }
       }
 
       if (bgmAudio) {
         bgmAudio.addEventListener('play', () => setMusicUI(true));
         bgmAudio.addEventListener('pause', () => setMusicUI(false));
+        setMusicUI(!bgmAudio.paused);
+      }
+
+      function fadeInMusicVolume(audioEl, targetVol = 0.75) {
+        if (!audioEl) return;
+        audioEl.volume = 0.08;
+        const step = () => {
+          if (audioEl.paused || userManuallyPaused) return;
+          if (audioEl.volume < targetVol - 0.04) {
+            audioEl.volume = Math.min(targetVol, audioEl.volume + 0.06);
+            requestAnimationFrame(step);
+          } else {
+            audioEl.volume = targetVol;
+          }
+        };
+        requestAnimationFrame(step);
       }
 
       async function tryPlayCustomSong(showErrorToast = false) {
         const songUrl = CUSTOM_SONG_URL.trim();
         if (!songUrl || !bgmAudio) return false;
+        if (!bgmAudio.paused) {
+          setMusicUI(true);
+          removeUnlockListeners();
+          return true;
+        }
         try {
           if (bgmAudio.getAttribute('src') !== songUrl) {
             bgmAudio.src = songUrl;
           }
-          bgmAudio.volume = 0.75;
           await bgmAudio.play();
+          fadeInMusicVolume(bgmAudio, 0.75);
           setMusicUI(true);
           removeUnlockListeners();
           return true;
@@ -1470,41 +2108,44 @@
         }
       }
 
-      // Otomatis menyalakan lagu pada sentuhan/ketukan pertama di layar jika browser memblokir autoplay awal
       function onFirstUserGesture(event) {
         if (userManuallyPaused || isPlaying) {
           removeUnlockListeners();
           return;
         }
-        // Jangan ganda memicu jika yang diklik adalah tombol toggle musik itu sendiri
-        if (musicBtn && musicBtn.contains(event.target)) return;
+        if (musicBtn && event && event.target && musicBtn.contains(event.target)) return;
         tryPlayCustomSong(false);
       }
 
       function removeUnlockListeners() {
         document.removeEventListener('touchstart', onFirstUserGesture, true);
+        document.removeEventListener('touchmove', onFirstUserGesture, true);
         document.removeEventListener('pointerdown', onFirstUserGesture, true);
         document.removeEventListener('click', onFirstUserGesture, true);
         document.removeEventListener('keydown', onFirstUserGesture, true);
+        window.removeEventListener('scroll', onFirstUserGesture, true);
+        window.removeEventListener('wheel', onFirstUserGesture, true);
       }
 
       if (CUSTOM_SONG_URL.trim() && bgmAudio) {
-        // Putar setelah visual utama selesai dimuat agar gambar & font muncul lebih cepat
-        if (document.readyState === 'complete') {
-          tryPlayCustomSong(false);
-        } else {
-          window.addEventListener('load', () => {
-            if (!userManuallyPaused && !isPlaying) {
-              tryPlayCustomSong(false);
-            }
-          }, { once: true });
-        }
+        tryPlayCustomSong(false);
+        bgmAudio.addEventListener('loadeddata', () => {
+          if (!userManuallyPaused && bgmAudio.paused) tryPlayCustomSong(false);
+        }, { once: true });
+        bgmAudio.addEventListener('canplay', () => {
+          if (!userManuallyPaused && bgmAudio.paused) tryPlayCustomSong(false);
+        }, { once: true });
+        window.addEventListener('load', () => {
+          if (!userManuallyPaused && bgmAudio.paused) tryPlayCustomSong(false);
+        }, { once: true });
 
-        // Cadangan untuk Safari iOS / Chrome Android: mulai saat tamu menyentuh bagian mana pun di layar
         document.addEventListener('touchstart', onFirstUserGesture, { capture: true, passive: true });
+        document.addEventListener('touchmove', onFirstUserGesture, { capture: true, passive: true });
         document.addEventListener('pointerdown', onFirstUserGesture, { capture: true, passive: true });
         document.addEventListener('click', onFirstUserGesture, { capture: true, passive: true });
         document.addEventListener('keydown', onFirstUserGesture, { capture: true, passive: true });
+        window.addEventListener('scroll', onFirstUserGesture, { capture: true, passive: true });
+        window.addEventListener('wheel', onFirstUserGesture, { capture: true, passive: true });
       }
 
       if (musicBtn) {
@@ -1523,7 +2164,6 @@
             return;
           }
 
-          // Fallback Web Audio API ringan (tanpa script eksternal berat) jika CUSTOM_SONG_URL dikosongkan
           try {
             if (!isPlaying) {
               const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1630,6 +2270,164 @@
           loadArtBtn.classList.remove('inline-flex');
           showToast('Original watercolor couple illustration loaded.');
         });
+      }
+
+      /* ----------------------------------------------------------------------
+         8. INTERACTIVE WAX-SEAL ENVELOPE OPENING + PETAL & GOLD FOIL BURST
+         ---------------------------------------------------------------------- */
+      const envelopeCover = document.getElementById('envelope-cover');
+      const openEnvelopeBtn = document.getElementById('open-envelope-btn');
+      const openEnvelopePill = document.getElementById('open-envelope-pill');
+      let envelopeOpened = false;
+
+      function launchEnvelopeCelebration() {
+        try {
+          const palette = [
+            { type: 'petal', bg: 'linear-gradient(135deg, #F6D8DB 0%, #E5B2B7 100%)' },
+            { type: 'petal', bg: 'linear-gradient(135deg, #ECC5C8 0%, #DDA0A6 100%)' },
+            { type: 'gold', bg: 'linear-gradient(135deg, #EAD4A2 0%, #C5A467 100%)' },
+            { type: 'gold', bg: 'linear-gradient(135deg, #F5E5BE 0%, #B38E4C 100%)' },
+          ];
+          const count = 26;
+          for (let i = 0; i < count; i++) {
+            const piece = document.createElement('span');
+            const style = palette[i % palette.length];
+            const startX = 12 + Math.random() * 76;
+            const startY = 22 + Math.random() * 28;
+            const driftX = (Math.random() - 0.5) * 140;
+            const fallY = 240 + Math.random() * 340;
+            const rot = (Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 260);
+            const dur = 2.4 + Math.random() * 1.5;
+
+            piece.className = 'celebration-piece';
+            piece.style.left = `${startX}vw`;
+            piece.style.top = `${startY}vh`;
+            piece.style.background = style.bg;
+            piece.style.setProperty('--drift-x', `${driftX.toFixed(0)}px`);
+            piece.style.setProperty('--fall-y', `${fallY.toFixed(0)}px`);
+            piece.style.setProperty('--rot', `${rot.toFixed(0)}deg`);
+            piece.style.setProperty('--dur', `${dur.toFixed(2)}s`);
+            piece.style.animationDelay = `${(Math.random() * 0.35).toFixed(2)}s`;
+
+            if (style.type === 'petal') {
+              piece.style.width = `${9 + Math.random() * 6}px`;
+              piece.style.height = `${12 + Math.random() * 6}px`;
+              piece.style.borderRadius = '70% 30% 65% 35% / 60% 40% 60% 40%';
+            } else {
+              piece.style.width = `${5 + Math.random() * 4}px`;
+              piece.style.height = `${7 + Math.random() * 5}px`;
+              piece.style.borderRadius = '2px';
+            }
+
+            document.body.appendChild(piece);
+            setTimeout(() => piece.remove(), (dur + 0.5) * 1000);
+          }
+        } catch (err) {
+          // Non-blocking decorative effect
+        }
+      }
+
+      function openInvitationEnvelope() {
+        if (envelopeOpened || !envelopeCover) return;
+        envelopeOpened = true;
+
+        // 1. Start 3D wax-seal release, flap fold-up & inner card glide immediately
+        envelopeCover.classList.add('is-opening');
+
+        // 2. Trigger background music safely without ever blocking UI reveal
+        try {
+          userManuallyPaused = false;
+          tryPlayCustomSong(false);
+        } catch (err) {}
+
+        // 3. Burst watercolor blush petals & gold foil flakes
+        launchEnvelopeCelebration();
+
+        // 4. Unlock page scroll, show floating dock & launch Hero choreography
+        setTimeout(() => {
+          document.body.classList.remove('envelope-locked');
+          envelopeCover.classList.add('is-hidden');
+        }, 650);
+
+        // 5. Cleanly remove overlay from layout flow after fade completes
+        setTimeout(() => {
+          envelopeCover.style.display = 'none';
+        }, 1500);
+      }
+
+      if (openEnvelopeBtn) {
+        openEnvelopeBtn.addEventListener('click', openInvitationEnvelope);
+      }
+      if (openEnvelopePill) {
+        openEnvelopePill.addEventListener('click', openInvitationEnvelope);
+      }
+
+      /* ----------------------------------------------------------------------
+         9. INTERACTIVE COUPLE ILLUSTRATION TAP SPARKLES & HEARTS
+         ---------------------------------------------------------------------- */
+      const coupleStage = document.getElementById('hero-couple-stage');
+      if (coupleStage) {
+        coupleStage.addEventListener('click', (e) => {
+          if (e.target && e.target.closest('#load-couple-art-btn')) return;
+
+          coupleStage.classList.remove('couple-tap-pop');
+          void coupleStage.offsetWidth;
+          coupleStage.classList.add('couple-tap-pop');
+
+          const rect = coupleStage.getBoundingClientRect();
+          const originX = e.clientX ? e.clientX - rect.left : rect.width * 0.5;
+          const originY = e.clientY ? e.clientY - rect.top : rect.height * 0.45;
+
+          const symbols = ['♥', '✦', '♥', '✧'];
+          for (let i = 0; i < 6; i++) {
+            const spark = document.createElement('span');
+            spark.className = 'couple-tap-particle font-display select-none';
+            spark.textContent = symbols[i % symbols.length];
+            spark.style.left = `${originX + (Math.random() - 0.5) * 70}px`;
+            spark.style.top = `${originY + (Math.random() - 0.5) * 40}px`;
+            spark.style.fontSize = `${13 + Math.random() * 8}px`;
+            spark.style.color = i % 2 === 0 ? '#C5A467' : '#DF939A';
+            spark.style.setProperty('--hx', `${((Math.random() - 0.5) * 26).toFixed(0)}px`);
+            spark.style.setProperty('--hx2', `${((Math.random() - 0.5) * 48).toFixed(0)}px`);
+            spark.style.animationDelay = `${(i * 0.06).toFixed(2)}s`;
+            coupleStage.appendChild(spark);
+            setTimeout(() => spark.remove(), 1500);
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         10. FLOATING GLASS PILL DOCK ACTIVE SECTION TRACKING
+         ---------------------------------------------------------------------- */
+      const dockTabs = document.querySelectorAll('.dock-tab');
+      const trackedSections = ['hero', 'event-details', 'our-story', 'wedding-gift']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      function setActiveDockTab(sectionId) {
+        dockTabs.forEach((tab) => {
+          if (tab.getAttribute('data-dock-target') === sectionId) {
+            tab.classList.add('is-active');
+          } else {
+            tab.classList.remove('is-active');
+          }
+        });
+      }
+
+      if (trackedSections.length && dockTabs.length) {
+        const updateActiveSection = () => {
+          const triggerLine = window.innerHeight * 0.42;
+          let currentId = trackedSections[0].id;
+          for (const sec of trackedSections) {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top <= triggerLine) {
+              currentId = sec.id;
+            }
+          }
+          setActiveDockTab(currentId);
+        };
+        window.addEventListener('scroll', updateActiveSection, { passive: true });
+        updateActiveSection();
       }
     });
   </script>
