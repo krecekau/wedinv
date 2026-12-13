@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Holy Matrimony Invitation — Kevin &amp; Lala</title>
+
+  <!-- Google Fonts: Romantic High-Contrast Display Serif, Small-Caps Serif & Editorial Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js for gentle synthesized wedding music box fallback -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Tailwind Custom Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            ivoryCard: '#FFFDF9',
+            powderBlue: '#A7C2D9',
+            blushPink: '#ECC5C8',
+            antiqueGold: '#C5A467',
+            deepGold: '#9E7D43',
+            espresso: '#3A332C',
+            espressoMuted: '#6A5F54',
+          },
+          fontFamily: {
+            eyebrow: ['Cinzel', 'serif'],
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            editorial: ['Lora', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            stationery: '0 14px 38px -12px rgba(58, 51, 44, 0.09), 0 4px 12px -4px rgba(197, 164, 103, 0.12)',
+            pill: '0 6px 18px -6px rgba(167, 194, 217, 0.45)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       LUXURY WATERCOLOR COTTON PAPER & STATIONERY ANIMATIONS
+       ========================================================================== */
+    :root {
+      --bg-ivory: #FAF7F2;
+      --accent-blue: #A7C2D9;
+      --accent-blush: #ECC5C8;
+      --accent-gold: #C5A467;
+      --text-espresso: #3A332C;
+    }
+
+    html,
+    body {
+      background-color: #EFEAE1;
+      color: var(--text-espresso);
+      font-family: 'Lora', Georgia, serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Main 390px Mobile-First Stationery Sheet (centers gracefully on tablet/desktop) */
+    .stationery-sheet {
+      background-color: var(--bg-ivory);
+      position: relative;
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 20px 0;
+        background-image: radial-gradient(circle at 50% 20%, #F5F0E6 0%, #E6DFD3 100%);
+      }
+      .stationery-sheet {
+        max-width: 412px;
+        border-radius: 28px;
+        box-shadow:
+          0 28px 70px -15px rgba(58, 51, 44, 0.22),
+          0 0 0 1px rgba(197, 164, 103, 0.35);
+      }
+    }
+
+    /* Tactile Cold-Press Cotton Paper Grain Overlay */
+    .cotton-paper-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.34;
+      mix-blend-mode: multiply;
+    }
+
+    /* Seamless Watercolor Multiply Blend for Couple Artwork */
+    .watercolor-couple-blend {
+      mix-blend-mode: multiply;
+      filter: contrast(1.02) saturate(1.03);
+    }
+
+    /* Antique Metallic Gold Foil Shimmer Text */
+    .gold-foil-text {
+      background: linear-gradient(
+        135deg,
+        #8F6D34 0%,
+        #C5A467 32%,
+        #DFC48C 52%,
+        #A88346 76%,
+        #8A672F 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Double-Hairline Luxury Stationery Card Border */
+    .double-gold-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.96) 0%, rgba(250, 247, 242, 0.92) 100%);
+      border: 1px solid rgba(197, 164, 103, 0.65);
+    }
+
+    .double-gold-card::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 0.75px solid rgba(197, 164, 103, 0.38);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* Gentle Warm Paper Tone on Embedded Map Preview */
+    .stationery-map-iframe {
+      filter: sepia(0.08) saturate(0.96) contrast(1.02);
+    }
+
+    /* Gentle Ambient Breeze Sway on Corner Botanicals */
+    @keyframes breezeTopLeft {
+      0%, 100% {
+        transform: rotate(0deg) translate3d(0, 0, 0);
+      }
+      50% {
+        transform: rotate(2.1deg) translate3d(2px, 1.5px, 0);
+      }
+    }
+
+    @keyframes breezeTopRight {
+      0%, 100% {
+        transform: rotate(0deg) translate3d(0, 0, 0);
+      }
+      50% {
+        transform: rotate(-2.2deg) translate3d(-2px, 1.5px, 0);
+      }
+    }
+
+    .botanical-sway-left {
+      transform-origin: 0% 0%;
+      animation: breezeTopLeft 7.5s ease-in-out infinite;
+    }
+
+    .botanical-sway-right {
+      transform-origin: 100% 0%;
+      animation: breezeTopRight 8.2s ease-in-out infinite;
+    }
+
+    /* Subtle Animated Scroll Cue */
+    @keyframes scrollLinePulse {
+      0% {
+        transform: scaleY(0.25);
+        transform-origin: top;
+        opacity: 0.25;
+      }
+      50% {
+        transform: scaleY(1);
+        transform-origin: top;
+        opacity: 0.95;
+      }
+      100% {
+        transform: scaleY(0.25);
+        transform-origin: bottom;
+        opacity: 0.25;
+      }
+    }
+
+    .animate-scroll-line {
+      animation: scrollLinePulse 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    /* Scroll-Triggered Fade & Rise Motion */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Music Equalizer Bars Animation */
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 13px; }
+    }
+    .music-playing .eq-1 { animation: eqBar 0.9s ease-in-out infinite; }
+    .music-playing .eq-2 { animation: eqBar 0.7s ease-in-out 0.2s infinite; }
+    .music-playing .eq-3 { animation: eqBar 1.0s ease-in-out 0.35s infinite; }
+  </style>
+</head>
+
+<body>
+  <!-- Global SVG Filters: Cotton Paper Texture & Soft Hand-Painted Watercolor Pigment Edges
+       (Kept rendered at 0x0 instead of display:none so Safari/WebKit resolves url(#...) references) -->
+  <svg class="pointer-events-none fixed w-0 h-0 overflow-hidden" aria-hidden="true">
+    <defs>
+      <!-- Cold-Press Cotton Paper Grain -->
+      <filter id="cotton-paper-filter" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" seed="14" result="noise" />
+        <feDiffuseLighting in="noise" lighting-color="#FAF7F2" surfaceScale="1.15" result="paperLight">
+          <feDistantLight azimuth="45" elevation="62" />
+        </feDiffuseLighting>
+      </filter>
+
+      <!-- Soft Organic Watercolor Bleed Filter -->
+      <filter id="watercolor-bleed" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="8" result="turbulence" />
+        <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="5.5" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+        <feGaussianBlur in="displaced" stdDeviation="0.6" />
+      </filter>
+
+      <!-- Antique Metallic Gold Foil Gradient -->
+      <linearGradient id="antique-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#D9BE87" />
+        <stop offset="35%" stop-color="#C5A467" />
+        <stop offset="70%" stop-color="#A88649" />
+        <stop offset="100%" stop-color="#DEC590" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Subtle Tactile Paper Overlay (fill="transparent" prevents black fallback if filter is unsupported) -->
+  <svg class="cotton-paper-grain" aria-hidden="true">
+    <rect width="100%" height="100%" fill="transparent" filter="url(#cotton-paper-filter)" />
+  </svg>
+
+  <!-- ========================================================================
+       MOBILE-FIRST LUXURY WATERCOLOR STATIONERY SUITE (390×844px Optimized)
+       ======================================================================== -->
+  <main class="stationery-sheet shadow-2xl">
+
+    <!-- ======================================================================
+         1. HERO SECTION (ABOVE THE FOLD — FITS 390×844px VIEWPORT GRACEFULLY)
+         ====================================================================== -->
+    <section
+      id="hero"
+      class="relative min-h-[760px] h-[100dvh] max-h-[844px] flex flex-col items-center justify-between px-5 pt-11 pb-6 overflow-hidden select-none"
+    >
+      <!-- TOP-LEFT WATERCOLOR BOTANICAL GARLAND (Blush Garden Roses, Dusty Blue Hydrangeas & Eucalyptus) -->
+      <div class="pointer-events-none absolute -top-3 -left-3 w-[182px] h-[196px] z-10 botanical-sway-left" aria-hidden="true">
+        <svg viewBox="0 0 200 215" fill="none" class="w-full h-full">
+          <g filter="url(#watercolor-bleed)">
+            <!-- Soft Eucalyptus Stems & Leaves -->
+            <path d="M12 18 C 46 44, 86 58, 146 50" stroke="#7E9683" stroke-width="1.3" stroke-opacity="0.65" />
+            <path d="M16 24 C 34 72, 42 122, 26 178" stroke="#7E9683" stroke-width="1.3" stroke-opacity="0.6" />
+            <!-- Eucalyptus Leaves -->
+            <ellipse cx="66" cy="40" rx="13" ry="7.5" transform="rotate(-24 66 40)" fill="#A6BCAA" fill-opacity="0.72" />
+            <ellipse cx="94" cy="48" rx="14" ry="7" transform="rotate(-14 94 48)" fill="#93AB98" fill-opacity="0.68" />
+            <ellipse cx="123" cy="51" rx="12" ry="6" transform="rotate(-6 123 51)" fill="#B8C9BA" fill-opacity="0.75" />
+            <ellipse cx="145" cy="48" rx="9" ry="4.5" transform="rotate(4 145 48)" fill="#A6BCAA" fill-opacity="0.65" />
+
+            <ellipse cx="32" cy="84" rx="13" ry="7.5" transform="rotate(56 32 84)" fill="#9EB3A2" fill-opacity="0.72" />
+            <ellipse cx="26" cy="116" rx="14" ry="7" transform="rotate(72 26 116)" fill="#B4C6B7" fill-opacity="0.72" />
+            <ellipse cx="22" cy="147" rx="12" ry="6" transform="rotate(84 22 147)" fill="#93AB98" fill-opacity="0.64" />
+            <ellipse cx="44" cy="102" rx="11" ry="6" transform="rotate(28 44 102)" fill="#C2D2C4" fill-opacity="0.7" />
+
+            <!-- Dusty Blue-Grey Hydrangea Cluster -->
+            <g opacity="0.88">
+              <circle cx="76" cy="24" r="16" fill="#A7C2D9" fill-opacity="0.52" />
+              <circle cx="90" cy="30" r="13" fill="#8FAEC9" fill-opacity="0.48" />
+              <circle cx="64" cy="33" r="12" fill="#BDD3E6" fill-opacity="0.62" />
+              <!-- Individual 4-petal Hydrangea Florets -->
+              <circle cx="73" cy="19" r="4.5" fill="#C9DCF0" />
+              <circle cx="81" cy="21" r="4.5" fill="#A7C2D9" />
+              <circle cx="76" cy="28" r="4.5" fill="#95B3CE" />
+              <circle cx="88" cy="28" r="4.2" fill="#BDD3E6" />
+              <circle cx="65" cy="30" r="4" fill="#A7C2D9" />
+              <circle cx="77" cy="23" r="1.4" fill="#FAF7F2" />
+              <circle cx="88" cy="28" r="1.3" fill="#FAF7F2" />
+              <circle cx="66" cy="30" r="1.3" fill="#FAF7F2" />
+            </g>
+
+            <!-- Secondary Lower Hydrangea Sprig -->
+            <g opacity="0.84">
+              <circle cx="22" cy="70" r="14" fill="#A7C2D9" fill-opacity="0.52" />
+              <circle cx="18" cy="64" r="4.2" fill="#C4D8EA" />
+              <circle cx="27" cy="68" r="4.2" fill="#9BB8D2" />
+              <circle cx="20" cy="75" r="4.2" fill="#A7C2D9" />
+              <circle cx="22" cy="69" r="1.3" fill="#FAF7F2" />
+            </g>
+
+            <!-- Primary Pastel Blush-Pink Garden Rose -->
+            <g transform="translate(36, 36)">
+              <circle cx="0" cy="0" r="26" fill="#ECC5C8" fill-opacity="0.65" />
+              <ellipse cx="-6" cy="-5" rx="18" ry="15" fill="#F4D7D9" fill-opacity="0.85" />
+              <ellipse cx="7" cy="5" rx="16" ry="13" fill="#E3AEB3" fill-opacity="0.72" />
+              <ellipse cx="-4" cy="7" rx="14" ry="11" fill="#ECC5C8" fill-opacity="0.82" />
+              <circle cx="0" cy="0" r="11" fill="#DFA3A9" fill-opacity="0.78" />
+              <circle cx="1" cy="-1" r="6" fill="#CE8990" fill-opacity="0.72" />
+            </g>
+
+            <!-- Delicate Blush Rosebud -->
+            <g transform="translate(56, 66)">
+              <circle cx="0" cy="0" r="13" fill="#ECC5C8" fill-opacity="0.72" />
+              <ellipse cx="-2" cy="-2" rx="8" ry="7" fill="#F6DCDF" fill-opacity="0.88" />
+              <circle cx="1" cy="1" r="4.5" fill="#DB9BA2" fill-opacity="0.75" />
+            </g>
+          </g>
+
+          <!-- Delicate Hand-Drawn Gold Botanical Line Accents -->
+          <path
+            d="M14 14 C 52 38, 98 46, 152 38"
+            stroke="#C5A467"
+            stroke-width="0.75"
+            stroke-opacity="0.55"
+            stroke-linecap="round"
+          />
+          <path
+            d="M14 14 C 30 62, 34 114, 18 172"
+            stroke="#C5A467"
+            stroke-width="0.75"
+            stroke-opacity="0.5"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <!-- TOP-RIGHT WATERCOLOR BOTANICAL GARLAND -->
+      <div class="pointer-events-none absolute -top-3 -right-3 w-[182px] h-[196px] z-10 botanical-sway-right" aria-hidden="true">
+        <svg viewBox="0 0 200 215" fill="none" class="w-full h-full">
+          <g transform="scale(-1, 1) translate(-200, 0)" filter="url(#watercolor-bleed)">
+            <!-- Eucalyptus Stems & Leaves -->
+            <path d="M12 18 C 46 44, 86 58, 146 50" stroke="#7E9683" stroke-width="1.3" stroke-opacity="0.65" />
+            <path d="M16 24 C 34 72, 42 122, 26 178" stroke="#7E9683" stroke-width="1.3" stroke-opacity="0.6" />
+            <ellipse cx="66" cy="40" rx="13" ry="7.5" transform="rotate(-24 66 40)" fill="#A6BCAA" fill-opacity="0.72" />
+            <ellipse cx="94" cy="48" rx="14" ry="7" transform="rotate(-14 94 48)" fill="#93AB98" fill-opacity="0.68" />
+            <ellipse cx="123" cy="51" rx="12" ry="6" transform="rotate(-6 123 51)" fill="#B8C9BA" fill-opacity="0.75" />
+            <ellipse cx="32" cy="84" rx="13" ry="7.5" transform="rotate(56 32 84)" fill="#9EB3A2" fill-opacity="0.72" />
+            <ellipse cx="26" cy="116" rx="14" ry="7" transform="rotate(72 26 116)" fill="#B4C6B7" fill-opacity="0.72" />
+            <ellipse cx="22" cy="147" rx="12" ry="6" transform="rotate(84 22 147)" fill="#93AB98" fill-opacity="0.64" />
+
+            <!-- Dusty Blue Hydrangea Cluster -->
+            <g opacity="0.88">
+              <circle cx="76" cy="24" r="16" fill="#A7C2D9" fill-opacity="0.52" />
+              <circle cx="90" cy="30" r="13" fill="#8FAEC9" fill-opacity="0.48" />
+              <circle cx="64" cy="33" r="12" fill="#BDD3E6" fill-opacity="0.62" />
+              <circle cx="73" cy="19" r="4.5" fill="#C9DCF0" />
+              <circle cx="81" cy="21" r="4.5" fill="#A7C2D9" />
+              <circle cx="76" cy="28" r="4.5" fill="#95B3CE" />
+              <circle cx="88" cy="28" r="4.2" fill="#BDD3E6" />
+              <circle cx="77" cy="23" r="1.4" fill="#FAF7F2" />
+              <circle cx="88" cy="28" r="1.3" fill="#FAF7F2" />
+            </g>
+
+            <!-- Pastel Blush Garden Rose -->
+            <g transform="translate(36, 36)">
+              <circle cx="0" cy="0" r="26" fill="#ECC5C8" fill-opacity="0.65" />
+              <ellipse cx="-6" cy="-5" rx="18" ry="15" fill="#F4D7D9" fill-opacity="0.85" />
+              <ellipse cx="7" cy="5" rx="16" ry="13" fill="#E3AEB3" fill-opacity="0.72" />
+              <circle cx="0" cy="0" r="11" fill="#DFA3A9" fill-opacity="0.78" />
+              <circle cx="1" cy="-1" r="6" fill="#CE8990" fill-opacity="0.72" />
+            </g>
+
+            <!-- Secondary Blush Rosebud -->
+            <g transform="translate(56, 66)">
+              <circle cx="0" cy="0" r="13" fill="#ECC5C8" fill-opacity="0.72" />
+              <ellipse cx="-2" cy="-2" rx="8" ry="7" fill="#F6DCDF" fill-opacity="0.88" />
+              <circle cx="1" cy="1" r="4.5" fill="#DB9BA2" fill-opacity="0.75" />
+            </g>
+          </g>
+
+          <g transform="scale(-1, 1) translate(-200, 0)">
+            <path
+              d="M14 14 C 52 38, 98 46, 152 38"
+              stroke="#C5A467"
+              stroke-width="0.75"
+              stroke-opacity="0.55"
+              stroke-linecap="round"
+            />
+            <path
+              d="M14 14 C 30 62, 34 114, 18 172"
+              stroke="#C5A467"
+              stroke-width="0.75"
+              stroke-opacity="0.5"
+              stroke-linecap="round"
+            />
+          </g>
+        </svg>
+      </div>
+
+      <!-- 1A. EYEBROW HEADER (Exact Required On-Screen Text) -->
+      <header class="relative z-20 text-center pt-5">
+        <p class="font-eyebrow text-[11px] sm:text-xs font-medium uppercase tracking-[0.25em] text-espresso/85">
+          Holy Matrimony Invitation
+        </p>
+        <div class="mx-auto mt-2.5 flex items-center justify-center gap-2">
+          <span class="h-[0.75px] w-8 bg-antiqueGold/60"></span>
+          <span class="h-1.5 w-1.5 rotate-45 border border-antiqueGold/80"></span>
+          <span class="h-[0.75px] w-8 bg-antiqueGold/60"></span>
+        </div>
+      </header>
+
+      <!-- 1B. DELICATE GOLD-FOIL ARCH FRAMING THE FULL-BODY CHIBI COUPLE -->
+      <div class="relative z-20 w-full max-w-[318px] flex-1 max-h-[435px] my-1.5 flex items-end justify-center">
+        <!-- Thin Double-Hairline Antique Gold-Foil Arch SVG -->
+        <svg
+          viewBox="0 0 320 440"
+          fill="none"
+          class="absolute inset-0 w-full h-full pointer-events-none"
+          aria-hidden="true"
+        >
+          <!-- Soft Warm Ivory-Blue Halo Glow inside Arch -->
+          <defs>
+            <radialGradient id="arch-aura" cx="50%" cy="48%" r="50%">
+              <stop offset="0%" stop-color="#A7C2D9" stop-opacity="0.16" />
+              <stop offset="68%" stop-color="#ECC5C8" stop-opacity="0.06" />
+              <stop offset="100%" stop-color="#FAF7F2" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <path
+            d="M 22 426 L 22 162 A 138 142 0 0 1 298 162 L 298 426 Z"
+            fill="url(#arch-aura)"
+          />
+          <!-- Outer Thin Gold-Foil Hairline Arch -->
+          <path
+            d="M 18 428 L 18 162 A 142 146 0 0 1 302 162 L 302 428"
+            stroke="url(#antique-gold-grad)"
+            stroke-width="1.2"
+          />
+          <!-- Inner Delicate Gold-Foil Hairline Arch -->
+          <path
+            d="M 25 428 L 25 164 A 135 139 0 0 1 295 164 L 295 428"
+            stroke="#C5A467"
+            stroke-width="0.65"
+            stroke-opacity="0.7"
+          />
+          <!-- Fine Gold Botanical Diamond Finial at Apex of Arch -->
+          <g transform="translate(160, 16)">
+            <path d="M 0 -6 L 4.5 0 L 0 6 L -4.5 0 Z" fill="#FAF7F2" stroke="#C5A467" stroke-width="1" />
+            <circle cx="0" cy="0" r="1.4" fill="#C5A467" />
+          </g>
+          <!-- Grounding Baseline Hairline -->
+          <line x1="12" y1="428" x2="308" y2="428" stroke="#C5A467" stroke-width="0.9" stroke-opacity="0.75" />
+        </svg>
+
+        <!-- CENTERPIECE COUPLE ARTWORK -->
+        <div class="relative z-10 w-[88%] h-[93%] flex items-end justify-center pb-2.5">
+          <script>
+            window.handleCoupleImgError = function (img) {
+              var fallbacks = [
+                'https://i.ibb.co/0gjYbWR/IMG-3223.png'
+              ];
+              var attempt = parseInt(img.getAttribute('data-attempt') || '0', 10);
+              if (attempt < fallbacks.length) {
+                img.setAttribute('data-attempt', String(attempt + 1));
+                img.src = fallbacks[attempt];
+                return;
+              }
+              img.style.display = 'none';
+              var svg = document.getElementById('hero-couple-watercolor-svg');
+              var btn = document.getElementById('load-couple-art-btn');
+              if (svg) svg.classList.remove('hidden');
+              if (btn) {
+                btn.classList.remove('hidden');
+                btn.classList.add('inline-flex');
+              }
+            };
+          </script>
+          <img
+            id="hero-couple-photo"
+            src="https://i.ibb.co.com/0gjYbWR/IMG-3223.png"
+            alt="Kevin and Lala hand-painted watercolor chibi couple illustration"
+            class="w-full h-full object-contain object-bottom watercolor-couple-blend transition-opacity duration-700"
+            onerror="window.handleCoupleImgError(this)"
+          />
+
+          <!-- Discreet One-Tap File Loader for Live Preview -->
+          <input
+            id="couple-art-input"
+            type="file"
+            accept="image/png,image/webp,image/jpeg"
+            class="hidden"
+          />
+          <button
+            id="load-couple-art-btn"
+            type="button"
+            class="hidden absolute bottom-3 z-30 px-3.5 py-1.5 rounded-full bg-ivoryCard/95 backdrop-blur-sm border border-antiqueGold/80 shadow-sm text-[11px] font-editorial text-espresso hover:bg-powderBlue/30 active:scale-95 transition-all items-center gap-1.5 cursor-pointer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" class="w-3.5 h-3.5 stroke-deepGold" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span>Select Image File</span>
+          </button>
+
+          <!-- Bespoke Hand-Drawn Sepia Ink & Watercolor Chibi Couple SVG Fallback -->
+          <svg
+            id="hero-couple-watercolor-svg"
+            viewBox="0 0 360 460"
+            fill="none"
+            class="hidden w-full h-full object-contain object-bottom watercolor-couple-blend"
+            role="img"
+            aria-label="Kevin and Lala hand-painted watercolor chibi couple illustration"
+          >
+            <defs>
+              <linearGradient id="skin-wash" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FCE4D2" />
+                <stop offset="100%" stop-color="#F6CEB6" />
+              </linearGradient>
+              <linearGradient id="hair-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4B3A30" />
+                <stop offset="55%" stop-color="#382A22" />
+                <stop offset="100%" stop-color="#2B1F19" />
+              </linearGradient>
+              <linearGradient id="blue-shirt-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D7E6F3" />
+                <stop offset="55%" stop-color="#BFD5E8" />
+                <stop offset="100%" stop-color="#A7C2D9" />
+              </linearGradient>
+              <linearGradient id="blue-dress-wash" x1="15%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#DCEAF6" />
+                <stop offset="50%" stop-color="#BED5E9" />
+                <stop offset="100%" stop-color="#9EBCD6" />
+              </linearGradient>
+              <linearGradient id="beige-pants-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F2E6D3" />
+                <stop offset="60%" stop-color="#E5D3B8" />
+                <stop offset="100%" stop-color="#D4BE9E" />
+              </linearGradient>
+              <linearGradient id="suspender-wash" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#EADAC2" />
+                <stop offset="100%" stop-color="#D5BE9D" />
+              </linearGradient>
+              <linearGradient id="brown-shoe-wash" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#9E734E" />
+                <stop offset="100%" stop-color="#755032" />
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="182" cy="444" rx="126" ry="8" fill="#C9BEB0" fill-opacity="0.32" />
+
+            <!-- LEFT CHARACTER: KEVIN -->
+            <g id="chibi-kevin" stroke="#4A392F" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 66 424 C 58 428, 52 436, 56 441 C 62 446, 86 445, 95 439 C 98 435, 96 425, 91 422 Z" fill="url(#brown-shoe-wash)" stroke-width="1.8" />
+              <path d="M 56 439 C 64 444, 86 443, 95 437" stroke="#EAE0D2" stroke-width="2" />
+              <path d="M 71 427 L 81 427 M 70 431 L 80 431" stroke="#4A392F" stroke-width="1.3" />
+
+              <path d="M 134 418 C 132 424, 132 432, 138 434 C 148 438, 174 437, 184 431 C 188 427, 183 419, 172 417 C 164 415, 158 412, 154 412 Z" fill="url(#brown-shoe-wash)" stroke-width="1.8" />
+              <path d="M 135 432 C 146 436, 172 435, 184 429" stroke="#EAE0D2" stroke-width="2" />
+              <path d="M 156 418 L 165 420 M 153 421 L 162 423" stroke="#4A392F" stroke-width="1.3" />
+
+              <path
+                d="M 81 268 L 174 268 L 172 346 L 169 418 L 136 420 L 128 332 L 114 332 L 102 424 L 68 424 L 69 342 C 68 315, 72 288, 81 268 Z"
+                fill="url(#beige-pants-wash)"
+                stroke-width="1.9"
+              />
+              <path d="M 122 276 L 122 330" stroke="#4A392F" stroke-width="1.5" />
+              <path d="M 136 270 L 136 284 L 123 284" stroke="#4A392F" stroke-width="1.3" />
+              <circle cx="130" cy="276" r="1.7" fill="#B59E7E" stroke-width="1.1" />
+              <path d="M 76 286 C 85 294, 87 308, 76 320" stroke="#4A392F" stroke-width="1.5" fill="none" />
+              <path d="M 94 345 C 91 368, 92 392, 95 412" stroke="#B69F80" stroke-width="1.4" fill="none" />
+              <path d="M 149 342 C 151 366, 150 388, 148 408" stroke="#B69F80" stroke-width="1.4" fill="none" />
+
+              <path
+                d="M 86 174 C 66 180, 52 198, 43 230 C 37 250, 41 268, 52 278 L 66 270 L 73 296 C 78 286, 82 275, 81 268 L 174 268 L 182 232 L 182 184 C 168 176, 152 172, 134 170 Z"
+                fill="url(#blue-shirt-wash)"
+                stroke-width="1.9"
+              />
+              <path d="M 46 266 C 53 261, 63 261, 68 267 L 64 277 C 58 272, 51 273, 48 278 Z" fill="#CEE0F0" stroke-width="1.6" />
+              <path d="M 73 222 L 66 264" stroke="#4A392F" stroke-width="1.5" />
+
+              <path d="M 129 188 L 129 268" stroke="#4A392F" stroke-width="1.3" />
+              <circle cx="134" cy="206" r="1.8" fill="#FAF7F2" stroke-width="1.1" />
+              <circle cx="134" cy="227" r="1.8" fill="#FAF7F2" stroke-width="1.1" />
+              <circle cx="134" cy="248" r="1.8" fill="#FAF7F2" stroke-width="1.1" />
+
+              <path d="M 107 167 L 127 183 L 114 191 L 101 175 Z" fill="#D5E5F3" stroke-width="1.6" />
+              <path d="M 149 167 L 130 183 L 143 191 L 154 175 Z" fill="#D5E5F3" stroke-width="1.6" />
+
+              <path d="M 91 173 L 102 266 L 111 266 L 100 171 Z" fill="url(#suspender-wash)" stroke-width="1.6" />
+              <path d="M 157 173 L 158 266 L 166 266 L 165 175 Z" fill="url(#suspender-wash)" stroke-width="1.6" />
+              <rect x="95" y="226" width="11" height="4" rx="1" fill="#C4B8A8" stroke-width="1.2" />
+              <rect x="157" y="226" width="11" height="4" rx="1" fill="#C4B8A8" stroke-width="1.2" />
+              <rect x="102" y="264" width="9" height="6" rx="1.5" fill="#B5ABA0" stroke-width="1.2" />
+              <rect x="158" y="264" width="9" height="6" rx="1.2" fill="#B5ABA0" stroke-width="1.2" />
+
+              <path d="M 128 184 C 118 176, 111 176, 111 185 C 111 194, 118 193, 128 187 Z" fill="#FAF5EC" stroke-width="1.6" />
+              <path d="M 131 184 C 141 176, 148 176, 148 185 C 148 194, 141 193, 131 187 Z" fill="#FAF5EC" stroke-width="1.6" />
+              <rect x="126" y="181" width="7" height="9" rx="2.5" fill="#F2E8D8" stroke-width="1.5" />
+
+              <path d="M 81 118 C 72 116, 70 128, 77 136 C 81 140, 86 139, 88 136" fill="url(#skin-wash)" stroke-width="1.8" />
+              <path
+                d="M 84 96 C 82 128, 92 158, 128 161 C 164 161, 174 132, 172 98 C 170 72, 152 62, 128 62 C 102 62, 85 74, 84 96 Z"
+                fill="url(#skin-wash)"
+                stroke-width="1.9"
+              />
+              <path
+                d="M 83 116 C 76 112, 74 102, 78 96 C 72 91, 74 78, 82 74 C 79 62, 92 50, 108 50 C 114 43, 127 42, 135 46 C 145 41, 162 46, 168 58 C 178 60, 185 72, 180 82 C 186 89, 183 102, 176 108 C 176 116, 172 120, 169 120 C 169 102, 163 86, 153 81 C 146 86, 137 83, 133 77 C 127 84, 114 86, 106 81 C 95 87, 89 101, 88 117 Z"
+                fill="url(#hair-wash)"
+                stroke-width="1.9"
+              />
+              <path d="M 103 63 C 112 58, 122 59, 128 64" stroke="#6E584B" stroke-width="1.4" fill="none" />
+              <path d="M 140 62 C 149 58, 159 61, 164 68" stroke="#6E584B" stroke-width="1.4" fill="none" />
+
+              <path d="M 99 104 C 105 100, 114 100, 119 104" stroke="#362820" stroke-width="2.8" fill="none" />
+              <path d="M 143 105 C 149 101, 158 102, 163 106" stroke="#362820" stroke-width="2.8" fill="none" />
+
+              <path d="M 101 116 C 106 111, 114 111, 118 116" stroke="#362820" stroke-width="2.4" fill="none" />
+              <path d="M 143 117 C 148 112, 156 112, 160 118" stroke="#362820" stroke-width="2.4" fill="none" />
+
+              <ellipse cx="101" cy="128" rx="10" ry="6" fill="#E99A96" fill-opacity="0.45" stroke="none" />
+              <ellipse cx="158" cy="130" rx="10" ry="6" fill="#E99A96" fill-opacity="0.45" stroke="none" />
+              <path d="M 96 127 L 98 130 M 101 127 L 103 130 M 154 129 L 156 132 M 159 129 L 161 132" stroke="#D97E7A" stroke-width="1.1" />
+
+              <path d="M 131 124 C 132 126, 130 128, 128 128" stroke="#4A392F" stroke-width="1.6" fill="none" />
+              <path d="M 118 138 C 125 143, 136 143, 142 138" stroke="#4A392F" stroke-width="1.8" fill="none" />
+              <path d="M 121 155 L 121 157 M 126 156 L 126 158 M 131 156 L 131 158 M 136 155 L 136 157" stroke="#7A6558" stroke-width="1" />
+            </g>
+
+            <!-- RIGHT CHARACTER: LALA -->
+            <g id="chibi-lala" stroke="#4A392F" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 284 115 C 296 105, 306 108, 303 121 C 301 129, 292 130, 284 123 Z" fill="#F9F7F3" stroke-width="1.5" />
+              <path d="M 285 123 C 296 132, 304 146, 308 160 L 296 162 L 292 169 C 287 156, 284 140, 283 127 Z" fill="#F4F1EB" stroke-width="1.4" />
+
+              <path
+                d="M 186 144 C 176 164, 176 196, 189 212 C 198 220, 214 218, 224 212 L 254 212 C 268 222, 290 220, 299 204 C 306 190, 303 166, 294 148 Z"
+                fill="url(#hair-wash)"
+                stroke-width="1.8"
+              />
+
+              <path d="M 222 362 L 234 408 L 246 404 L 241 362 Z" fill="#EAE6DF" stroke-width="1.7" />
+              <path d="M 205 362 C 204 388, 198 412, 188 428 L 204 432 C 215 415, 222 388, 223 362 Z" fill="#F8F5EE" stroke-width="1.7" />
+
+              <path d="M 233 406 C 228 411, 222 418, 224 423 C 228 427, 245 424, 251 414 C 253 409, 251 403, 246 402 C 243 407, 237 408, 233 406 Z" fill="#EDE1CE" stroke-width="1.6" />
+              <path d="M 188 426 C 183 431, 179 438, 183 443 C 189 447, 208 442, 213 431 C 214 426, 211 421, 206 421 C 202 426, 194 428, 188 426 Z" fill="#F3E8D7" stroke-width="1.6" />
+
+              <path d="M 192 214 L 175 234 L 174 252 L 194 238 Z" fill="url(#skin-wash)" stroke-width="1.6" />
+
+              <path
+                d="M 196 248 C 176 286, 160 326, 152 356 C 166 364, 184 366, 200 364 C 224 374, 254 374, 276 362 C 290 362, 304 356, 310 346 C 296 312, 276 280, 255 248 Z"
+                fill="url(#blue-dress-wash)"
+                stroke-width="1.9"
+              />
+              <path d="M 205 256 C 194 294, 184 332, 182 362" stroke="#7A97B2" stroke-width="1.3" fill="none" />
+              <path d="M 222 256 C 218 296, 218 334, 222 368" stroke="#7A97B2" stroke-width="1.3" fill="none" />
+              <path d="M 240 256 C 246 294, 254 332, 260 364" stroke="#7A97B2" stroke-width="1.3" fill="none" />
+
+              <path
+                d="M 197 195 L 210 192 L 225 210 L 244 192 L 256 196 L 253 242 L 198 242 Z"
+                fill="url(#blue-dress-wash)"
+                stroke-width="1.8"
+              />
+              <rect x="197" y="241" width="58" height="8" rx="2" fill="#B2CBE0" stroke-width="1.6" />
+
+              <path
+                d="M 198 195 C 184 194, 176 206, 179 220 C 185 224, 193 224, 198 220 Z"
+                fill="#CFE1F1"
+                stroke-width="1.7"
+              />
+              <path
+                d="M 255 196 C 272 195, 281 208, 277 224 C 270 229, 260 229, 254 224 Z"
+                fill="#CFE1F1"
+                stroke-width="1.7"
+              />
+
+              <path
+                d="M 252 238 C 258 236, 263 240, 262 246 C 262 251, 257 254, 252 252 Z"
+                fill="url(#skin-wash)"
+                stroke-width="1.6"
+              />
+              <path d="M 255 241 L 260 241 M 255 245 L 260 245 M 255 249 L 259 249" stroke="#4A392F" stroke-width="1.1" />
+
+              <path
+                d="M 262 227 C 266 248, 276 268, 291 282 C 296 286, 297 293, 292 296 C 288 298, 283 294, 282 288 C 270 272, 258 252, 253 227 Z"
+                fill="url(#skin-wash)"
+                stroke-width="1.7"
+              />
+
+              <path d="M 216 178 L 216 196 L 225 208 L 238 195 L 238 178 Z" fill="url(#skin-wash)" stroke-width="1.6" />
+
+              <path d="M 271 142 C 278 140, 281 151, 275 158 C 272 162, 268 161, 266 158" fill="url(#skin-wash)" stroke-width="1.7" />
+              <path
+                d="M 186 128 C 185 158, 198 182, 228 182 C 258 182, 272 158, 271 128 C 270 102, 252 90, 228 90 C 204 90, 187 102, 186 128 Z"
+                fill="url(#skin-wash)"
+                stroke-width="1.8"
+              />
+
+              <path
+                d="M 228 84 C 216 78, 196 84, 184 102 C 174 118, 173 144, 179 164 C 183 176, 181 190, 176 198 C 186 202, 198 192, 200 176 C 194 166, 192 146, 196 128 C 201 112, 214 102, 228 97 C 242 102, 256 112, 262 130 C 266 146, 262 164, 250 174 C 242 181, 240 192, 248 198 C 258 196, 266 186, 268 174 C 276 188, 288 196, 298 192 C 292 182, 290 166, 292 150 C 294 126, 284 100, 268 88 C 254 78, 238 79, 228 84 Z"
+                fill="url(#hair-wash)"
+                stroke-width="1.9"
+              />
+              <path d="M 200 100 C 208 93, 218 91, 224 93" stroke="#755E50" stroke-width="1.4" fill="none" />
+              <path d="M 235 93 C 244 91, 254 94, 262 102" stroke="#755E50" stroke-width="1.4" fill="none" />
+
+              <path d="M 196 126 C 202 122, 210 122, 215 125" stroke="#362820" stroke-width="2" fill="none" />
+              <path d="M 242 125 C 248 122, 256 122, 262 126" stroke="#362820" stroke-width="2" fill="none" />
+
+              <g>
+                <ellipse cx="205" cy="141" rx="9.5" ry="10.5" fill="#36241B" stroke-width="1.6" />
+                <circle cx="205" cy="142" r="6.5" fill="#5A3D2E" stroke="none" />
+                <circle cx="205" cy="141" r="3.8" fill="#231610" stroke="none" />
+                <circle cx="202" cy="137" r="2.7" fill="#FFFFFF" stroke="none" />
+                <circle cx="208" cy="145" r="1.3" fill="#FFFFFF" stroke="none" />
+                <path d="M 193 137 C 198 129, 211 129, 215 137" stroke="#2B1C14" stroke-width="2.4" fill="none" />
+
+                <ellipse cx="251" cy="141" rx="9.5" ry="10.5" fill="#36241B" stroke-width="1.6" />
+                <circle cx="251" cy="142" r="6.5" fill="#5A3D2E" stroke="none" />
+                <circle cx="251" cy="141" r="3.8" fill="#231610" stroke="none" />
+                <circle cx="248" cy="137" r="2.7" fill="#FFFFFF" stroke="none" />
+                <circle cx="254" cy="145" r="1.3" fill="#FFFFFF" stroke="none" />
+                <path d="M 241 137 C 245 129, 258 129, 263 137" stroke="#2B1C14" stroke-width="2.4" fill="none" />
+              </g>
+
+              <ellipse cx="198" cy="154" rx="8.5" ry="5" fill="#E99A96" fill-opacity="0.48" stroke="none" />
+              <ellipse cx="258" cy="154" rx="8.5" ry="5" fill="#E99A96" fill-opacity="0.48" stroke="none" />
+              <path d="M 194 153 L 195 156 M 198 153 L 199 156 M 255 153 L 256 156 M 259 153 L 260 156" stroke="#D97E7A" stroke-width="1" />
+
+              <circle cx="228" cy="150" r="1.1" fill="#4A392F" stroke="none" />
+              <path d="M 218 160 C 222 168, 234 168, 238 160 Z" fill="#E58B88" stroke-width="1.5" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 1C. COUPLE HERO NAMES ("Kevin & Lala"), FULL NAMES & SUBTLE ANIMATED SCROLL INDICATOR -->
+      <div class="relative z-20 text-center pb-1">
+        <h1 class="font-display text-[44px] sm:text-[48px] leading-[1.06] font-medium tracking-[0.02em] text-espresso">
+          <span class="gold-foil-text">Kevin</span>
+          <span class="font-display italic font-normal text-antiqueGold mx-1.5 text-[42px] sm:text-[46px]">&amp;</span>
+          <span class="gold-foil-text">Lala</span>
+        </h1>
+        <p class="mt-1.5 font-editorial text-[12px] sm:text-[12.5px] tracking-[0.03em] text-espressoMuted">
+          Kevin Seagal Kristian <span class="text-antiqueGold mx-1">&amp;</span> Lala Berlianty Waruwu
+        </p>
+
+        <!-- Animated Scroll Cue -->
+        <a
+          href="#scripture-verse"
+          aria-label="Scroll to scripture verse"
+          class="mt-2.5 inline-flex flex-col items-center gap-1 group focus:outline-none"
+        >
+          <span class="font-eyebrow text-[9px] tracking-[0.28em] uppercase text-espressoMuted/80 group-hover:text-deepGold transition-colors">
+            Scroll
+          </span>
+          <span class="w-[1px] h-5 bg-antiqueGold/80 animate-scroll-line block"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         1D. HOLY MATRIMONY SCRIPTURE VERSE (Right After Main Title)
+         ====================================================================== -->
+    <section id="scripture-verse" class="relative px-7 pt-3 pb-7 text-center reveal-up">
+      <!-- Minimalist Gold Cross & Hairline Ornament -->
+      <div class="mx-auto mb-3.5 flex items-center justify-center gap-2.5" aria-hidden="true">
+        <span class="h-[0.75px] w-10 bg-antiqueGold/45"></span>
+        <svg viewBox="0 0 16 20" fill="none" class="w-3.5 h-4" stroke="#C5A467" stroke-width="1.2" stroke-linecap="round">
+          <line x1="8" y1="2" x2="8" y2="18" />
+          <line x1="3.5" y1="7" x2="12.5" y2="7" />
+        </svg>
+        <span class="h-[0.75px] w-10 bg-antiqueGold/45"></span>
+      </div>
+
+      <blockquote class="font-display italic text-[21px] sm:text-[22px] leading-[1.45] text-espresso px-1">
+        &ldquo;Therefore what God has joined together, let no one separate.&rdquo;
+      </blockquote>
+
+      <p class="mt-2.5 font-eyebrow text-[10.5px] font-medium uppercase tracking-[0.24em] text-deepGold">
+        Mark 10:9
+      </p>
+    </section>
+
+    <!-- ======================================================================
+         2. EVENT DETAILS CARD
+         ====================================================================== -->
+    <section id="event-details" class="relative px-5 pt-2 pb-10">
+        <!-- Invitation Blessing Subtitle -->
+        <p class="text-center font-editorial italic text-[13.5px] leading-relaxed text-espressoMuted px-2 mb-6">
+          Together with joyful hearts, we invite you to witness and bless our union in marriage
+        </p>
+
+        <!-- Bride & Groom with Parents' Names -->
+        <div class="text-center space-y-4 mb-6">
+          <!-- Groom -->
+          <div>
+            <h2 class="font-display text-[23px] font-semibold tracking-[0.01em] text-espresso">
+              Kevin Seagal Kristian
+            </h2>
+            <p class="mt-1 font-editorial text-[12.5px] leading-relaxed text-espressoMuted">
+              Son of <span class="text-espresso">Mr. Tommy Gabriel Sella</span><br />
+              &amp; <span class="text-espresso">Mrs. Ceacilia Yuli Rohmiani</span>
+            </p>
+          </div>
+
+          <!-- Ornamental Gold Ampersand -->
+          <div class="flex items-center justify-center gap-3" aria-hidden="true">
+            <span class="h-[0.75px] w-10 bg-antiqueGold/45"></span>
+            <span class="font-display italic text-[22px] text-antiqueGold leading-none">&amp;</span>
+            <span class="h-[0.75px] w-10 bg-antiqueGold/45"></span>
+          </div>
+
+          <!-- Bride -->
+          <div>
+            <h2 class="font-display text-[23px] font-semibold tracking-[0.01em] text-espresso">
+              Lala Berlianty Waruwu
+            </h2>
+            <p class="mt-1 font-editorial text-[12.5px] leading-relaxed text-espressoMuted">
+              Daughter of <span class="text-espresso">the late Mr. Eliada Waruwu</span><br />
+              &amp; <span class="text-espresso">Mrs. Kasiada Maruhawa</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Delicate Gold Diamond Divider -->
+        <div class="mx-auto mb-6 flex items-center justify-center gap-2" aria-hidden="true">
+          <span class="h-[0.75px] w-12 bg-antiqueGold/40"></span>
+          <span class="h-1.5 w-1.5 rotate-45 border border-antiqueGold/75"></span>
+          <span class="h-[0.75px] w-12 bg-antiqueGold/40"></span>
+        </div>
+
+        <!-- Structured Event Details with Minimalist Gold Line-Art Icons -->
+        <div class="space-y-5">
+          <!-- DATE -->
+          <div class="flex flex-col items-center text-center">
+            <div class="w-9 h-9 rounded-full bg-powderBlue/20 border border-antiqueGold/45 flex items-center justify-center mb-2">
+              <!-- Minimalist Gold Calendar Line-Art Icon -->
+              <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="#C5A467" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3.5" y="4.5" width="17" height="16" rx="2.5" />
+                <line x1="8" y1="2.5" x2="8" y2="6.5" />
+                <line x1="16" y1="2.5" x2="16" y2="6.5" />
+                <line x1="3.5" y1="9.5" x2="20.5" y2="9.5" />
+                <circle cx="12" cy="14.5" r="1" fill="#C5A467" stroke="none" />
+              </svg>
+            </div>
+            <p class="font-display text-[22px] font-medium tracking-[0.01em] text-espresso">
+              Saturday, 19 December 2026
+            </p>
+          </div>
+
+          <!-- Hairline Divider -->
+          <div class="mx-auto w-16 h-[0.75px] bg-antiqueGold/35"></div>
+
+          <!-- TIME -->
+          <div class="flex flex-col items-center text-center">
+            <div class="w-9 h-9 rounded-full bg-blushPink/25 border border-antiqueGold/45 flex items-center justify-center mb-2">
+              <!-- Minimalist Gold Clock Line-Art Icon -->
+              <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="#C5A467" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" />
+                <polyline points="12 7.5 12 12 15 13.8" />
+              </svg>
+            </div>
+            <p class="font-display text-[21px] font-medium tracking-[0.02em] text-espresso">
+              10:00 AM WIB
+            </p>
+          </div>
+
+          <!-- Hairline Divider -->
+          <div class="mx-auto w-16 h-[0.75px] bg-antiqueGold/35"></div>
+
+          <!-- VENUE + INTERACTIVE MAP PREVIEW -->
+          <div class="flex flex-col items-center text-center">
+            <div class="w-9 h-9 rounded-full bg-powderBlue/20 border border-antiqueGold/45 flex items-center justify-center mb-2">
+              <!-- Minimalist Gold Location Pin Line-Art Icon -->
+              <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="#C5A467" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-6.5-5.35-6.5-11a6.5 6.5 0 1 1 13 0c0 5.65-6.5 11-6.5 11z" />
+                <circle cx="12" cy="10" r="2.2" />
+              </svg>
+            </div>
+            <p class="font-display text-[22px] font-medium tracking-[0.01em] text-espresso">
+              GBI Pondok Gede Plaza
+            </p>
+            <p class="mt-1 font-editorial text-[12px] leading-relaxed text-espressoMuted px-2">
+              Ruko Pondok Gede Plaza Blok E No. 23-25, Jl. Raya Pondok Gede No. 2, Jatiwaringin, Bekasi
+            </p>
+
+            <!-- Interactive Embedded Google Maps Pin Preview -->
+            <div class="relative z-10 w-full mt-4 rounded-2xl overflow-hidden border border-antiqueGold/65 bg-ivoryCard shadow-sm">
+              <div class="relative w-full h-[195px]">
+                <iframe
+                  title="Map Preview — GBI Pondok Gede Plaza"
+                  src="https://maps.google.com/maps?q=GBI%20Pondok%20Gede%20Plaza%20Jatiwaringin&t=&z=16&ie=UTF8&iwloc=B&output=embed"
+                  class="w-full h-full border-0 stationery-map-iframe"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <!-- Subtle Gold-Bordered Map Caption Bar -->
+              <a
+                href="https://maps.app.goo.gl/ihXHdJmv7n5Us6mk9?g_st=ic"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between px-3.5 py-2 bg-ivoryCard/95 border-t border-antiqueGold/40 text-left hover:bg-powderBlue/20 transition-colors"
+              >
+                <span class="font-eyebrow text-[9.5px] uppercase tracking-[0.16em] text-deepGold font-medium">
+                  GBI Pondok Gede Plaza
+                </span>
+                <span class="font-editorial italic text-[11.5px] text-espressoMuted">
+                  View larger map &rarr;
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Thumb-Friendly Action Pill Buttons -->
+        <div class="mt-7 flex flex-col gap-3">
+          <!-- Primary Pill: Add to Calendar -->
+          <button
+            id="btn-add-calendar"
+            type="button"
+            class="w-full min-h-[48px] px-5 py-3 rounded-full bg-powderBlue/35 hover:bg-powderBlue/50 active:scale-[0.985] border border-antiqueGold text-espresso font-editorial text-[14px] font-medium tracking-[0.02em] shadow-pill transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4 shrink-0" stroke="#9E7D43" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3.5" y="4.5" width="17" height="16" rx="2.5" />
+              <line x1="8" y1="2.5" x2="8" y2="6.5" />
+              <line x1="16" y1="2.5" x2="16" y2="6.5" />
+              <line x1="12" y1="12" x2="12" y2="17" />
+              <line x1="9.5" y1="14.5" x2="14.5" y2="14.5" />
+            </svg>
+            <span>Add to Calendar</span>
+          </button>
+
+          <!-- Secondary Pill: Open Google Maps -->
+          <a
+            href="https://maps.app.goo.gl/ihXHdJmv7n5Us6mk9?g_st=ic"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full min-h-[48px] px-5 py-3 rounded-full bg-ivory hover:bg-blushPink/20 active:scale-[0.985] border border-antiqueGold/80 text-espresso font-editorial text-[14px] font-medium tracking-[0.02em] transition-all flex items-center justify-center gap-2.5"
+          >
+            <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4 shrink-0" stroke="#9E7D43" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-6.5-5.35-6.5-11a6.5 6.5 0 1 1 13 0c0 5.65-6.5 11-6.5 11z" />
+              <circle cx="12" cy="10" r="2.2" />
+            </svg>
+            <span>Open Google Maps</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. OUR 10-YEAR LOVE STORY TIMELINE (High School to Holy Matrimony)
+         ====================================================================== -->
+    <section id="our-story" class="relative px-5 pb-10">
+      <div class="double-gold-card rounded-[24px] shadow-stationery px-6 pt-8 pb-8 reveal-up">
+        <!-- Section Header -->
+        <div class="text-center mb-6">
+          <p class="font-eyebrow text-[10.5px] uppercase tracking-[0.24em] text-espressoMuted">
+            Ten Years of Us
+          </p>
+          <h2 class="mt-1.5 font-display text-[30px] leading-tight font-medium text-espresso">
+            Our Journey to Forever
+          </h2>
+          <div class="mx-auto mt-2.5 flex items-center justify-center gap-2">
+            <span class="h-[0.75px] w-7 bg-antiqueGold/55"></span>
+            <span class="h-1.5 w-1.5 rotate-45 bg-blushPink border border-antiqueGold/75"></span>
+            <span class="h-[0.75px] w-7 bg-antiqueGold/55"></span>
+          </div>
+        </div>
+
+        <!-- Vertical Watercolor & Gold Hairline Timeline -->
+        <div class="relative pl-7 space-y-6">
+          <!-- Continuous Antique Gold Vertical Line -->
+          <div
+            class="absolute left-[11px] top-2 bottom-3 w-[1px] bg-gradient-to-b from-antiqueGold/80 via-powderBlue to-antiqueGold/80"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Milestone 1: High School First Meeting -->
+          <div class="relative">
+            <span
+              class="absolute -left-7 top-1 w-6 h-6 rounded-full bg-ivoryCard border border-antiqueGold flex items-center justify-center shadow-xs"
+              aria-hidden="true"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-blushPink"></span>
+            </span>
+            <p class="font-eyebrow text-[10px] uppercase tracking-[0.2em] text-deepGold font-medium">
+              2016 &bull; Where It Began
+            </p>
+            <h3 class="mt-0.5 font-display text-[20px] font-semibold text-espresso">
+              First Day of High School
+            </h3>
+            <p class="mt-1 font-editorial text-[13px] leading-relaxed text-espressoMuted">
+              Our story started on Lala&rsquo;s very first day of high school, when a senior crossed paths with his new underclassman for the first time. A few simple conversations and shared laughs soon turned into the beginning of us.
+            </p>
+          </div>
+
+          <!-- Milestone 2: 10 Years Growing Together -->
+          <div class="relative">
+            <span
+              class="absolute -left-7 top-1 w-6 h-6 rounded-full bg-ivoryCard border border-antiqueGold flex items-center justify-center shadow-xs"
+              aria-hidden="true"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-powderBlue"></span>
+            </span>
+            <p class="font-eyebrow text-[10px] uppercase tracking-[0.2em] text-deepGold font-medium">
+              2016 &ndash; 2026 &bull; A Decade Side by Side
+            </p>
+            <h3 class="mt-0.5 font-display text-[20px] font-semibold text-espresso">
+              Ten Years Through Every Season
+            </h3>
+            <p class="mt-1 font-editorial text-[13px] leading-relaxed text-espressoMuted">
+              Over the past ten years, we have grown up side by side through big milestones, quiet prayers, and ordinary days. Through every season, we kept choosing each other.
+            </p>
+          </div>
+
+          <!-- Milestone 3: The Deal to Marriage -->
+          <div class="relative">
+            <span
+              class="absolute -left-7 top-1 w-6 h-6 rounded-full bg-ivoryCard border border-antiqueGold flex items-center justify-center shadow-xs"
+              aria-hidden="true"
+            >
+              <span class="w-2.5 h-2.5 rotate-45 bg-antiqueGold"></span>
+            </span>
+            <p class="font-eyebrow text-[10px] uppercase tracking-[0.2em] text-deepGold font-medium">
+              19 December 2026 &bull; Forever Starts Here
+            </p>
+            <h3 class="mt-0.5 font-display text-[20px] font-semibold text-espresso">
+              A Promise of Holy Matrimony
+            </h3>
+            <p class="mt-1 font-editorial text-[13px] leading-relaxed text-espressoMuted">
+              After a decade together, we finally made our promise to build a home of our own. Now, we are ready to stand before God and our loved ones as husband and wife.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. COUNTDOWN & WEDDING GIFT (BANK BCA) SECTION
+         ====================================================================== -->
+    <section id="countdown" class="relative px-5 pb-16 space-y-8">
+      <!-- 4A. MINIMALIST 4-COLUMN COUNTDOWN TIMER -->
+      <div class="reveal-up">
+        <div class="text-center mb-4">
+          <p class="font-eyebrow text-[10.5px] uppercase tracking-[0.24em] text-espressoMuted">
+            Counting Down To Our Vows
+          </p>
+        </div>
+
+        <div
+          id="countdown-grid"
+          class="grid grid-cols-4 gap-2.5"
+          role="timer"
+          aria-live="polite"
+          aria-label="Countdown to Saturday, 19 December 2026 at 10:00 AM WIB"
+        >
+          <!-- Days -->
+          <div class="rounded-2xl bg-ivoryCard/95 border border-antiqueGold/55 py-3.5 px-1.5 text-center shadow-sm">
+            <span id="cd-days" class="block font-display text-[28px] leading-none font-semibold text-deepGold tabular-nums">
+              00
+            </span>
+            <span class="mt-1.5 block font-eyebrow text-[9px] uppercase tracking-[0.16em] text-espressoMuted">
+              Days
+            </span>
+          </div>
+
+          <!-- Hours -->
+          <div class="rounded-2xl bg-ivoryCard/95 border border-antiqueGold/55 py-3.5 px-1.5 text-center shadow-sm">
+            <span id="cd-hours" class="block font-display text-[28px] leading-none font-semibold text-deepGold tabular-nums">
+              00
+            </span>
+            <span class="mt-1.5 block font-eyebrow text-[9px] uppercase tracking-[0.16em] text-espressoMuted">
+              Hours
+            </span>
+          </div>
+
+          <!-- Minutes -->
+          <div class="rounded-2xl bg-ivoryCard/95 border border-antiqueGold/55 py-3.5 px-1.5 text-center shadow-sm">
+            <span id="cd-minutes" class="block font-display text-[28px] leading-none font-semibold text-deepGold tabular-nums">
+              00
+            </span>
+            <span class="mt-1.5 block font-eyebrow text-[9px] uppercase tracking-[0.16em] text-espressoMuted">
+              Minutes
+            </span>
+          </div>
+
+          <!-- Seconds -->
+          <div class="rounded-2xl bg-ivoryCard/95 border border-antiqueGold/55 py-3.5 px-1.5 text-center shadow-sm">
+            <span id="cd-seconds" class="block font-display text-[28px] leading-none font-semibold text-deepGold tabular-nums">
+              00
+            </span>
+            <span class="mt-1.5 block font-eyebrow text-[9px] uppercase tracking-[0.16em] text-espressoMuted">
+              Seconds
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Watercolor Botanical Divider -->
+      <div class="flex items-center justify-center gap-3 py-1 reveal-up" aria-hidden="true">
+        <span class="h-[0.75px] flex-1 bg-antiqueGold/35"></span>
+        <svg viewBox="0 0 64 26" fill="none" class="w-14 h-6">
+          <g filter="url(#watercolor-bleed)">
+            <ellipse cx="18" cy="14" rx="8" ry="3.5" transform="rotate(-12 18 14)" fill="#A6BCAA" fill-opacity="0.7" />
+            <ellipse cx="46" cy="14" rx="8" ry="3.5" transform="rotate(12 46 14)" fill="#A6BCAA" fill-opacity="0.7" />
+            <circle cx="26" cy="13" r="5" fill="#A7C2D9" fill-opacity="0.7" />
+            <circle cx="38" cy="13" r="5" fill="#A7C2D9" fill-opacity="0.7" />
+            <circle cx="32" cy="12" r="6.5" fill="#ECC5C8" fill-opacity="0.85" />
+          </g>
+        </svg>
+        <span class="h-[0.75px] flex-1 bg-antiqueGold/35"></span>
+      </div>
+
+      <!-- 4B. WEDDING GIFT / TOKEN OF LOVE (BANK BCA ACCOUNTS) -->
+      <div id="wedding-gift" class="double-gold-card rounded-[24px] shadow-stationery px-5 pt-7 pb-7 reveal-up">
+        <div class="text-center mb-5">
+          <div class="mx-auto mb-2.5 w-9 h-9 rounded-full bg-blushPink/25 border border-antiqueGold/45 flex items-center justify-center">
+            <!-- Minimalist Gold Gift Box Line-Art Icon -->
+            <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="#C5A467" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 12 20 22 4 22 4 12" />
+              <rect x="2" y="7" width="20" height="5" rx="1" />
+              <line x1="12" y1="22" x2="12" y2="7" />
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+            </svg>
+          </div>
+          <p class="font-eyebrow text-[10.5px] uppercase tracking-[0.24em] text-espressoMuted">
+            Wedding Gift
+          </p>
+          <h2 class="mt-1 font-display text-[28px] leading-tight font-medium text-espresso">
+            Token of Love
+          </h2>
+          <p class="mt-2 font-editorial italic text-[12.5px] leading-relaxed text-espressoMuted px-1">
+            Your prayers and presence are our greatest blessing. For those who wish to share a wedding gift, you may send it via:
+          </p>
+        </div>
+
+        <div class="space-y-3.5">
+          <!-- Kevin's Bank BCA Card -->
+          <div class="rounded-2xl bg-powderBlue/18 border border-antiqueGold/55 p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-ivoryCard border border-antiqueGold/50 font-eyebrow text-[10px] font-semibold tracking-[0.16em] text-deepGold">
+                BANK BCA
+              </span>
+              <button
+                type="button"
+                data-copy-account="4410098887"
+                data-copy-owner="Kevin Seagal Kristian"
+                class="copy-bca-btn min-h-[34px] px-3.5 py-1.5 rounded-full bg-ivoryCard hover:bg-powderBlue/35 active:scale-95 border border-antiqueGold/75 font-editorial text-[12px] font-medium text-espresso transition-all inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <svg viewBox="0 0 24 24" fill="none" class="w-3.5 h-3.5 stroke-deepGold" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+            <p class="mt-2.5 font-display text-[23px] font-semibold tracking-[0.06em] text-espresso">
+              4410098887
+            </p>
+            <p class="mt-0.5 font-editorial text-[13px] text-espressoMuted">
+              a.n. <span class="font-medium text-espresso">Kevin Seagal Kristian</span>
+            </p>
+          </div>
+
+          <!-- Lala's Bank BCA Card -->
+          <div class="rounded-2xl bg-blushPink/20 border border-antiqueGold/55 p-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-ivoryCard border border-antiqueGold/50 font-eyebrow text-[10px] font-semibold tracking-[0.16em] text-deepGold">
+                BANK BCA
+              </span>
+              <button
+                type="button"
+                data-copy-account="6755762354"
+                data-copy-owner="Lala Berlianty Waruwu"
+                class="copy-bca-btn min-h-[34px] px-3.5 py-1.5 rounded-full bg-ivoryCard hover:bg-blushPink/35 active:scale-95 border border-antiqueGold/75 font-editorial text-[12px] font-medium text-espresso transition-all inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <svg viewBox="0 0 24 24" fill="none" class="w-3.5 h-3.5 stroke-deepGold" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+            <p class="mt-2.5 font-display text-[23px] font-semibold tracking-[0.06em] text-espresso">
+              6755762354
+            </p>
+            <p class="mt-0.5 font-editorial text-[13px] text-espressoMuted">
+              a.n. <span class="font-medium text-espresso">Lala Berlianty Waruwu</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delicate Stationery Colophon Footer -->
+      <footer class="pt-2 text-center reveal-up">
+        <p class="font-display italic text-[20px] text-deepGold">
+          Kevin &amp; Lala
+        </p>
+        <p class="mt-1 font-eyebrow text-[9.5px] uppercase tracking-[0.22em] text-espressoMuted/75">
+          19 . 12 . 2026
+        </p>
+      </footer>
+    </section>
+
+    <!-- ======================================================================
+         DISCREET FLOATING MUSIC TOGGLE ICON (Bottom-Right Corner)
+         ====================================================================== -->
+    <audio id="wedding-bgm" src="https://files.catbox.moe/nmkxz9.mp3" autoplay loop playsinline preload="auto"></audio>
+
+    <button
+      id="music-toggle-btn"
+      type="button"
+      aria-label="Toggle wedding background music"
+      aria-pressed="false"
+      title="Play / Pause Music"
+      class="fixed bottom-5 right-5 z-50 w-11 h-11 rounded-full bg-ivoryCard/95 backdrop-blur-md border border-antiqueGold shadow-stationery flex items-center justify-center text-deepGold hover:bg-powderBlue/25 active:scale-95 transition-all cursor-pointer"
+    >
+      <!-- Musical Note Icon (Shown when Paused) -->
+      <svg id="music-icon-paused" viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="#9E7D43" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+
+      <!-- Gentle Animated Equalizer Bars (Shown when Playing) -->
+      <div id="music-icon-playing" class="hidden items-end gap-[2.5px] h-3.5" aria-hidden="true">
+        <span class="eq-1 w-[2px] h-2 bg-deepGold rounded-full"></span>
+        <span class="eq-2 w-[2px] h-3 bg-antiqueGold rounded-full"></span>
+        <span class="eq-3 w-[2px] h-2.5 bg-deepGold rounded-full"></span>
+      </div>
+    </button>
+
+    <!-- ======================================================================
+         CUSTOM STATIONERY TOAST NOTIFICATION (Replaces alert() cleanly)
+         ====================================================================== -->
+    <div
+      id="stationery-toast"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[350px] opacity-0 -translate-y-3 transition-all duration-300"
+    >
+      <div class="rounded-2xl bg-ivoryCard/98 border border-antiqueGold shadow-stationery px-4 py-3 text-center">
+        <p id="toast-message" class="font-editorial text-[13px] text-espresso"></p>
+        <a
+          id="toast-gcal-link"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Holy+Matrimony+of+Kevin+%26+Lala&dates=20261219T030000Z/20261219T050000Z&details=Holy+Matrimony+of+Kevin+%26+Lala+at+GBI+Pondok+Gede+Plaza&location=GBI+Pondok+Gede+Plaza"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden mt-1.5 inline-block font-editorial italic text-[12px] text-deepGold underline underline-offset-2"
+        >
+          Or open directly in Google Calendar →
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       INTERACTIVE INVITATION SCRIPT
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ----------------------------------------------------------------------
+         1. SCROLL-TRIGGERED FADE & RISE REVEAL ANIMATION
+         ---------------------------------------------------------------------- */
+      const revealElements = document.querySelectorAll('.reveal-up');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+        );
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* ----------------------------------------------------------------------
+         2. CUSTOM NON-BLOCKING TOAST NOTIFICATION HELPER
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById('stationery-toast');
+      const toastMsgEl = document.getElementById('toast-message');
+      const toastGcalLink = document.getElementById('toast-gcal-link');
+      let toastTimeout = null;
+
+      function showToast(message, showGoogleCal = false) {
+        toastMsgEl.textContent = message;
+        if (showGoogleCal) {
+          toastGcalLink.classList.remove('hidden');
+          toastEl.classList.remove('pointer-events-none');
+        } else {
+          toastGcalLink.classList.add('hidden');
+          toastEl.classList.add('pointer-events-none');
+        }
+        toastEl.classList.remove('opacity-0', '-translate-y-3');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.add('opacity-0', '-translate-y-3');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('pointer-events-none');
+        }, showGoogleCal ? 5500 : 3400);
+      }
+
+      /* ----------------------------------------------------------------------
+         3. LIVE COUNTDOWN TIMER TO SATURDAY, 19 DECEMBER 2026 10:00 AM WIB (+07:00)
+         ---------------------------------------------------------------------- */
+      const targetTimestamp = new Date('2026-12-19T10:00:00+07:00').getTime();
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minutesEl = document.getElementById('cd-minutes');
+      const secondsEl = document.getElementById('cd-seconds');
+
+      function padZero(num) {
+        return String(Math.max(0, num)).padStart(2, '0');
+      }
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetTimestamp - now;
+
+        if (diff <= 0) {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minutesEl.textContent = '00';
+          secondsEl.textContent = '00';
+          return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        daysEl.textContent = padZero(days);
+        hoursEl.textContent = padZero(hours);
+        minutesEl.textContent = padZero(minutes);
+        secondsEl.textContent = padZero(seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ----------------------------------------------------------------------
+         4. ADD TO CALENDAR (.ICS DOWNLOAD + GOOGLE CALENDAR OPTION)
+         ---------------------------------------------------------------------- */
+      const btnAddCalendar = document.getElementById('btn-add-calendar');
+      btnAddCalendar.addEventListener('click', () => {
+        try {
+          const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Kevin & Lala//Holy Matrimony Invitation//EN',
+            'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH',
+            'BEGIN:VEVENT',
+            'UID:kevin-lala-holy-matrimony-20261219@weddinginvite.local',
+            'DTSTAMP:20261213T080000Z',
+            'DTSTART:20261219T030000Z',
+            'DTEND:20261219T050000Z',
+            'SUMMARY:Holy Matrimony of Kevin & Lala',
+            'DESCRIPTION:We joyfully invite you to witness and bless the Holy Matrimony of Kevin & Lala at GBI Pondok Gede Plaza (Ruko Pondok Gede Plaza Blok E No. 23-25). Google Maps: https://maps.app.goo.gl/ihXHdJmv7n5Us6mk9?g_st=ic',
+            'LOCATION:GBI Pondok Gede Plaza, Ruko Pondok Gede Plaza Blok E No. 23-25, Jl. Raya Pondok Gede No. 2, Jatiwaringin, Bekasi',
+            'URL:https://maps.app.goo.gl/ihXHdJmv7n5Us6mk9?g_st=ic',
+            'STATUS:CONFIRMED',
+            'END:VEVENT',
+            'END:VCALENDAR',
+          ].join('\r\n');
+
+          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.setAttribute('download', 'Kevin-and-Lala-Holy-Matrimony.ics');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+
+          showToast('Calendar invite downloaded for 19 December 2026.', true);
+        } catch (err) {
+          showToast('Save the date: Saturday, 19 December 2026 at 10:00 AM WIB.', true);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         5. WEDDING BACKGROUND MUSIC (Autoplay on Open + Instant Mobile Unlock)
+         ---------------------------------------------------------------------- */
+      const CUSTOM_SONG_URL = 'https://files.catbox.moe/nmkxz9.mp3';
+
+      const bgmAudio = document.getElementById('wedding-bgm');
+      const musicBtn = document.getElementById('music-toggle-btn');
+      const iconPaused = document.getElementById('music-icon-paused');
+      const iconPlaying = document.getElementById('music-icon-playing');
+      let isPlaying = false;
+      let userManuallyPaused = false;
+      let musicInitialized = false;
+      let melodyLoop = null;
+
+      function setMusicUI(playing) {
+        isPlaying = playing;
+        if (!musicBtn) return;
+        musicBtn.setAttribute('aria-pressed', String(playing));
+        if (playing) {
+          iconPaused.classList.add('hidden');
+          iconPlaying.classList.remove('hidden');
+          iconPlaying.classList.add('flex', 'music-playing');
+        } else {
+          iconPaused.classList.remove('hidden');
+          iconPlaying.classList.add('hidden');
+          iconPlaying.classList.remove('flex', 'music-playing');
+        }
+      }
+
+      if (bgmAudio) {
+        bgmAudio.addEventListener('play', () => setMusicUI(true));
+        bgmAudio.addEventListener('pause', () => setMusicUI(false));
+      }
+
+      async function tryPlayCustomSong(showErrorToast = false) {
+        const songUrl = CUSTOM_SONG_URL.trim();
+        if (!songUrl || !bgmAudio) return false;
+        try {
+          if (bgmAudio.getAttribute('src') !== songUrl) {
+            bgmAudio.src = songUrl;
+          }
+          bgmAudio.volume = 0.75;
+          await bgmAudio.play();
+          setMusicUI(true);
+          removeUnlockListeners();
+          return true;
+        } catch (err) {
+          setMusicUI(false);
+          if (showErrorToast) {
+            showToast('Lagu gagal dimuat. Pastikan link berakhiran .mp3 dan bersifat publik.');
+          }
+          return false;
+        }
+      }
+
+      // Otomatis menyalakan lagu pada sentuhan/ketukan pertama di layar jika browser memblokir autoplay awal
+      function onFirstUserGesture(event) {
+        if (userManuallyPaused || isPlaying) {
+          removeUnlockListeners();
+          return;
+        }
+        // Jangan ganda memicu jika yang diklik adalah tombol toggle musik itu sendiri
+        if (musicBtn && musicBtn.contains(event.target)) return;
+        tryPlayCustomSong(false);
+      }
+
+      function removeUnlockListeners() {
+        document.removeEventListener('touchstart', onFirstUserGesture, true);
+        document.removeEventListener('pointerdown', onFirstUserGesture, true);
+        document.removeEventListener('click', onFirstUserGesture, true);
+        document.removeEventListener('keydown', onFirstUserGesture, true);
+      }
+
+      if (CUSTOM_SONG_URL.trim() && bgmAudio) {
+        // 1. Langsung coba putar otomatis saat halaman dibuka
+        tryPlayCustomSong(false);
+
+        // 2. Cadangan untuk Safari iOS / Chrome Android: mulai saat tamu menyentuh bagian mana pun di layar
+        document.addEventListener('touchstart', onFirstUserGesture, { capture: true, passive: true });
+        document.addEventListener('pointerdown', onFirstUserGesture, { capture: true, passive: true });
+        document.addEventListener('click', onFirstUserGesture, { capture: true, passive: true });
+        document.addEventListener('keydown', onFirstUserGesture, { capture: true, passive: true });
+      }
+
+      if (musicBtn) {
+        musicBtn.addEventListener('click', async () => {
+          const songUrl = CUSTOM_SONG_URL.trim();
+
+          if (songUrl && bgmAudio) {
+            if (!isPlaying) {
+              userManuallyPaused = false;
+              await tryPlayCustomSong(true);
+            } else {
+              userManuallyPaused = true;
+              bgmAudio.pause();
+              setMusicUI(false);
+            }
+            return;
+          }
+
+          // Fallback Tone.js melody jika CUSTOM_SONG_URL dikosongkan
+          try {
+            if (typeof Tone === 'undefined') {
+              showToast('Audio synthesizer unavailable in this browser.');
+              return;
+            }
+            if (!isPlaying) {
+              await Tone.start();
+              if (!musicInitialized) {
+                const reverb = new Tone.Reverb({ decay: 4.5, wet: 0.45 }).toDestination();
+                const synth = new Tone.PolySynth(Tone.Synth, {
+                  oscillator: { type: 'sine' },
+                  envelope: { attack: 0.08, decay: 0.6, sustain: 0.25, release: 1.8 },
+                  volume: -16,
+                }).connect(reverb);
+
+                const notes = [
+                  'F4', 'A4', 'C5', 'E5', 'D5', 'C5', 'A4', 'G4',
+                  'Bb4', 'D5', 'F5', 'E5', 'C5', 'A4', 'G4', 'F4',
+                ];
+                let step = 0;
+                melodyLoop = new Tone.Loop((time) => {
+                  synth.triggerAttackRelease(notes[step % notes.length], '2n', time);
+                  step += 1;
+                }, '2n').start(0);
+
+                Tone.Transport.bpm.value = 68;
+                musicInitialized = true;
+              }
+              Tone.Transport.start();
+              setMusicUI(true);
+            } else {
+              Tone.Transport.pause();
+              setMusicUI(false);
+            }
+          } catch (err) {
+            setMusicUI(false);
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         6. ONE-TAP CLIPBOARD COPY FOR BANK BCA ACCOUNTS (iFrame-Safe)
+         ---------------------------------------------------------------------- */
+      function copyTextReliable(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        let success = false;
+        try {
+          success = document.execCommand('copy');
+        } catch (err) {
+          success = false;
+        }
+        document.body.removeChild(textarea);
+        return success;
+      }
+
+      document.querySelectorAll('.copy-bca-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const accountNum = (btn.getAttribute('data-copy-account') || '').replace(/\D/g, '');
+          if (!accountNum) return;
+
+          const copied = copyTextReliable(accountNum);
+          const labelEl = btn.querySelector('.copy-btn-label');
+
+          if (copied) {
+            if (labelEl) labelEl.textContent = 'Copied';
+            showToast(`Copied account number: ${accountNum}`);
+            setTimeout(() => {
+              if (labelEl) labelEl.textContent = 'Copy';
+            }, 2200);
+          } else {
+            showToast(`Account number: ${accountNum}`);
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         7. DIRECT LOCAL PNG PREVIEW LOADER
+         ---------------------------------------------------------------------- */
+      const loadArtBtn = document.getElementById('load-couple-art-btn');
+      const artFileInput = document.getElementById('couple-art-input');
+      const heroCouplePhoto = document.getElementById('hero-couple-photo');
+      const heroCoupleSvg = document.getElementById('hero-couple-watercolor-svg');
+      let currentCoupleObjectUrl = null;
+
+      if (loadArtBtn && artFileInput && heroCouplePhoto) {
+        loadArtBtn.addEventListener('click', () => {
+          artFileInput.click();
+        });
+
+        artFileInput.addEventListener('change', (event) => {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+
+          if (currentCoupleObjectUrl) {
+            URL.revokeObjectURL(currentCoupleObjectUrl);
+          }
+          currentCoupleObjectUrl = URL.createObjectURL(file);
+          heroCouplePhoto.onerror = null;
+          heroCouplePhoto.src = currentCoupleObjectUrl;
+          heroCouplePhoto.style.display = 'block';
+          if (heroCoupleSvg) heroCoupleSvg.classList.add('hidden');
+          loadArtBtn.classList.add('hidden');
+          loadArtBtn.classList.remove('inline-flex');
+          showToast('Original watercolor couple illustration loaded.');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
