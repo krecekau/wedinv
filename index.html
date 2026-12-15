@@ -603,6 +603,28 @@
       animation: dotHaloPulse 3.2s ease-in-out infinite;
     }
 
+    /* Wish Wall Horizontal Auto-Carousel (Max 3 Cards per Slide) */
+    .wish-carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 0.75rem;
+      padding-bottom: 0.25rem;
+    }
+    .wish-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+    .wish-carousel-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
     /* Music Equalizer Bars Animation */
     @keyframes eqBar {
       0%, 100% { height: 4px; }
@@ -1817,7 +1839,7 @@
           <h2 class="mt-1.5 font-display text-[26px] leading-tight font-medium text-espresso">Words from Our Guests</h2>
           <p id="wish-totals" class="mt-2 font-editorial text-[12.5px] text-espressoMuted"></p>
         </div>
-        <ul id="wish-list" class="space-y-3"></ul>
+        <ul id="wish-list" class="wish-carousel-track" aria-label="Guest wishes carousel"></ul>
         <p id="wish-empty" class="hidden text-center font-editorial italic text-[13px] text-espressoMuted py-4">Be the first to leave a wish &#9829;</p>
         <p id="wish-error" role="status" class="hidden text-center font-editorial text-[12.5px] text-espressoMuted py-2">Couldn't load wishes right now. Please tap Refresh.</p>
         <div class="mt-4 flex items-center justify-center gap-3">
@@ -1888,7 +1910,7 @@
     <!-- ======================================================================
          DISCREET FLOATING MUSIC TOGGLE ICON (Bottom-Right Corner)
          ====================================================================== -->
-    <audio id="wedding-bgm" src="https://files.catbox.moe/nmkxz9.mp3" loop playsinline preload="none"></audio>
+    <audio id="wedding-bgm" src="https://files.catbox.moe/nmkxz9.mp3" loop playsinline preload="auto"></audio>
     
 
     <button
@@ -2100,9 +2122,71 @@
         }
       }
 
+      let musicWatchdog = null;
+      let reconnectAttempts = 0;
+
+      function recoverAudioStream() {
+        if (!bgmAudio || userManuallyPaused || document.hidden) return;
+        const songUrl = CUSTOM_SONG_URL.trim();
+        if (!songUrl) return;
+        const savedTime = bgmAudio.currentTime || 0;
+        reconnectAttempts += 1;
+        if (reconnectAttempts > 5) return;
+        const sep = songUrl.includes('?') ? '&' : '?';
+        bgmAudio.src = `${songUrl}${sep}cb=${Date.now()}`;
+        bgmAudio.load();
+        bgmAudio.addEventListener('loadedmetadata', function onMeta() {
+          bgmAudio.removeEventListener('loadedmetadata', onMeta);
+          if (savedTime > 0 && isFinite(bgmAudio.duration) && savedTime < bgmAudio.duration) {
+            try { bgmAudio.currentTime = savedTime; } catch (e) {}
+          }
+          bgmAudio.play().then(() => {
+            reconnectAttempts = 0;
+            setMusicUI(true);
+          }).catch(() => {});
+        });
+      }
+
       if (bgmAudio) {
-        bgmAudio.addEventListener('play', () => setMusicUI(true));
-        bgmAudio.addEventListener('pause', () => setMusicUI(false));
+        bgmAudio.addEventListener('play', () => {
+          reconnectAttempts = 0;
+          setMusicUI(true);
+          if (!musicWatchdog) {
+            let lastTime = bgmAudio.currentTime;
+            musicWatchdog = setInterval(() => {
+              if (userManuallyPaused || document.hidden || !isPlaying) return;
+              if (bgmAudio.paused && !bgmAudio.ended) {
+                bgmAudio.play().catch(() => recoverAudioStream());
+                return;
+              }
+              if (!bgmAudio.paused && bgmAudio.readyState < 3 && Math.abs(bgmAudio.currentTime - lastTime) < 0.05) {
+                recoverAudioStream();
+              }
+              lastTime = bgmAudio.currentTime;
+            }, 4000);
+          }
+        });
+        bgmAudio.addEventListener('pause', () => {
+          if (userManuallyPaused || document.hidden) {
+            setMusicUI(false);
+          }
+        });
+        bgmAudio.addEventListener('ended', () => {
+          if (!userManuallyPaused) {
+            bgmAudio.currentTime = 0;
+            bgmAudio.play().catch(() => recoverAudioStream());
+          }
+        });
+        bgmAudio.addEventListener('stalled', () => {
+          if (!userManuallyPaused && isPlaying) {
+            setTimeout(recoverAudioStream, 2000);
+          }
+        });
+        bgmAudio.addEventListener('error', () => {
+          if (!userManuallyPaused && isPlaying) {
+            setTimeout(recoverAudioStream, 1500);
+          }
+        });
         setMusicUI(!bgmAudio.paused);
       }
 
@@ -2528,38 +2612,55 @@
           if (prevBtn) prevBtn.addEventListener('click', () => { pauseOnUserScroll(true); goToSlide(carouselIdx - 1, true); });
           if (nextBtn) nextBtn.addEventListener('click', () => { pauseOnUserScroll(true); goToSlide(carouselIdx + 1, true); });
 
-          const card = (it) => {
-            const li = document.createElement('li');
-            li.className = 'wish-carousel-slide rounded-2xl border border-antiqueGold/45 bg-ivoryCard/95 px-4 py-3.5 text-left shadow-sm';
-            const topWrap = document.createElement('div');
+          const singleCard = (it) => {
+            const box = document.createElement('div');
+            box.className = 'rounded-2xl border border-antiqueGold/45 bg-ivoryCard/95 px-4 py-3 text-left shadow-sm';
             const head = document.createElement('div'); head.className = 'flex items-center justify-between gap-2';
             const nm = document.createElement('span'); nm.className = 'font-display text-[17px] font-semibold text-espresso truncate'; nm.textContent = it.name;
             const yes = it.attend === 'yes';
             const bd = document.createElement('span');
             bd.className = 'shrink-0 px-2 py-0.5 rounded-full border text-[9.5px] font-eyebrow uppercase tracking-[0.1em] ' + (yes ? 'bg-powderBlue/30 border-antiqueGold/60 text-deepGold' : 'bg-blushPink/30 border-antiqueGold/40 text-espressoMuted');
             bd.textContent = yes ? 'Attending' : "Can't attend";
-            head.append(nm, bd); topWrap.appendChild(head);
-            const p = document.createElement('p');
-            p.className = 'mt-1.5 font-editorial text-[13px] leading-relaxed text-espresso whitespace-pre-line break-words ' + (it.msg ? '' : 'italic text-espressoMuted');
-            p.textContent = it.msg || (yes ? 'Joyfully attending the Holy Matrimony.' : 'Sending warm prayers and best wishes.');
-            topWrap.appendChild(p);
-            li.appendChild(topWrap);
-            const tm = document.createElement('p'); tm.className = 'mt-2 font-eyebrow text-[9px] uppercase tracking-[0.14em] text-espressoMuted/80'; tm.textContent = ago(it.ts);
-            li.appendChild(tm);
-            return li;
+            head.append(nm, bd); box.appendChild(head);
+            if (it.msg) {
+              const p = document.createElement('p');
+              p.className = 'mt-1 font-editorial text-[13px] leading-relaxed text-espresso whitespace-pre-line break-words';
+              p.textContent = it.msg;
+              box.appendChild(p);
+            }
+            const tm = document.createElement('p');
+            tm.className = 'mt-1 font-eyebrow text-[9px] uppercase tracking-[0.14em] text-espressoMuted/80';
+            tm.textContent = ago(it.ts);
+            box.appendChild(tm);
+            return box;
           };
+
+          const renderPagedSlides = (itemsArray) => {
+            list.replaceChildren();
+            const PER_PAGE = 3;
+            for (let i = 0; i < itemsArray.length; i += PER_PAGE) {
+              const pageSlide = document.createElement('li');
+              pageSlide.className = 'wish-carousel-slide';
+              itemsArray.slice(i, i + PER_PAGE).forEach((it) => {
+                pageSlide.appendChild(singleCard(it));
+              });
+              list.appendChild(pageSlide);
+            }
+          };
+
           if (API) {
-            let offset = 0, busy = false;
+            let offset = 0, busy = false, loadedItems = [];
             loadWall = async (reset) => {
               if (busy) return; busy = true;
-              if (reset) { offset = 0; carouselIdx = 0; }
+              if (reset) { offset = 0; carouselIdx = 0; loadedItems = []; }
               try {
                 const u = new URL(API);
-                u.searchParams.set('action', 'list'); u.searchParams.set('limit', '20'); u.searchParams.set('offset', String(offset));
+                u.searchParams.set('action', 'list'); u.searchParams.set('limit', '30'); u.searchParams.set('offset', String(offset));
                 const r = await (await fetch(u.toString())).json();
                 if (r.status !== 'success') throw new Error(r.status);
-                if (reset) { list.replaceChildren(); list.scrollLeft = 0; }
-                r.items.forEach((it) => list.appendChild(card(it)));
+                loadedItems = reset ? r.items.slice() : loadedItems.concat(r.items);
+                renderPagedSlides(loadedItems);
+                if (reset) list.scrollLeft = 0;
                 offset += r.items.length;
                 moreBtn.classList.toggle('hidden', offset >= r.total);
                 emptyEl.classList.toggle('hidden', r.total > 0);
@@ -2586,7 +2687,7 @@
             const d = load();
             if (d && d.submitted) items.push({ name: d.name, attend: d.attend, msg: d.msg, ts: d.savedAt });
             if (demo) items.push(...demoItems);
-            list.replaceChildren(...items.map(card));
+            renderPagedSlides(items);
             emptyEl.textContent = 'Guest wishes will appear here once the RSVP server is connected.';
             emptyEl.classList.toggle('hidden', items.length > 0);
             updateCarouselUI();
