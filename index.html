@@ -1794,7 +1794,6 @@
           <p id="rsvp-sum-body" class="font-editorial text-[13.5px] leading-relaxed text-espressoMuted"></p>
           <p id="rsvp-sum-note" class="font-editorial italic text-[11.5px] leading-relaxed text-espressoMuted"></p>
           <button type="button" id="rsvp-retry-btn" class="hidden w-full min-h-[48px] px-5 py-3 rounded-full bg-powderBlue/35 hover:bg-powderBlue/50 active:scale-[0.985] border border-antiqueGold text-espresso font-editorial text-[14px] font-medium shadow-pill transition inline-flex items-center justify-center">Try sending again</button>
-          <a id="rsvp-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full min-h-[48px] px-5 py-3 rounded-full bg-powderBlue/35 hover:bg-powderBlue/50 active:scale-[0.985] border border-antiqueGold text-espresso font-editorial text-[14px] font-medium shadow-pill transition inline-flex items-center justify-center">Send via WhatsApp</a>
           <button type="button" id="rsvp-edit-btn" class="font-editorial text-[12.5px] text-deepGold underline underline-offset-2">Edit my RSVP</button>
         </div>
       </div>
@@ -1935,8 +1934,7 @@
     title: 'Holy Matrimony of Kevin & Lala',
     description: 'Holy Matrimony of Kevin Seagal Kristian & Lala Berlianty Waruwu at GBI Pondok Gede Plaza.',
     location: 'GBI Pondok Gede Plaza, Ruko Pondok Gede Plaza Blok E No. 23-25, Jl. Raya Pondok Gede No. 2, Jatiwaringin, Bekasi',
-    rsvpUrl: 'https://script.google.com/macros/s/AKfycbzyOvLBX9m11aZIS_SOGO_aG8D4ka3iXjXuB7lwewSM61M0i04fCV_qDxx-6_vSX6Zg/exec', // URL Web App Apps Script (berakhiran /exec) untuk menyimpan RSVP & ucapan. Kosong = hanya tersimpan di HP tamu.
-    waNumber: '6282110960828' // ISI nomor WhatsApp penerima RSVP, format 628xxxxxxxxxx (tanpa + dan spasi). Kosong = pilih kontak manual.
+    rsvpUrl: 'https://script.google.com/macros/s/AKfycbzyOvLBX9m11aZIS_SOGO_aG8D4ka3iXjXuB7lwewSM61M0i04fCV_qDxx-6_vSX6Zg/exec', // Web App Apps Script (RSVP & ucapan)
   };
   document.addEventListener('DOMContentLoaded', () => {
       const mainEl = document.querySelector('main');
@@ -2282,7 +2280,7 @@
         const API = String(EVENT.rsvpUrl || '').trim();
         const $r = (id) => document.getElementById(id);
         const nameEl = $r('rsvp-name'), paxEl = $r('rsvp-pax'), paxWrap = $r('rsvp-pax-wrap'), msgEl = $r('rsvp-msg'), errEl = $r('rsvp-error');
-        const summary = $r('rsvp-summary'), waBtn = $r('rsvp-wa-btn'), retryBtn = $r('rsvp-retry-btn'), noteEl = $r('rsvp-sum-note');
+        const summary = $r('rsvp-summary'), retryBtn = $r('rsvp-retry-btn'), noteEl = $r('rsvp-sum-note');
         const radios = Array.from(rsvpForm.querySelectorAll('input[name="rsvp-attend"]'));
         let storageOk = true, syncing = false, loadWall = () => {};
 
@@ -2306,15 +2304,6 @@
         });
         const syncPax = () => paxWrap.classList.toggle('hidden', !radios.some((r) => r.checked && r.value === 'yes'));
 
-        function waLink(d) {
-          const when = '19 Des 2026, 10.00 WIB, GBI Pondok Gede Plaza';
-          let t = d.attend === 'yes'
-            ? `Halo Kevin & Lala, saya ${d.name} konfirmasi *HADIR* di pemberkatan pernikahan kalian (${when}) untuk ${d.pax} orang.`
-            : `Halo Kevin & Lala, saya ${d.name}. Mohon maaf saya *tidak dapat hadir* di pemberkatan pernikahan kalian (${when}), namun turut mendoakan.`;
-          if (d.msg) t += `\n\nPesan: "${d.msg}"`;
-          return 'https://wa.me/' + String(EVENT.waNumber || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
-        }
-
         function render(d) {
           if (d) {
             nameEl.value = d.name || '';
@@ -2333,12 +2322,10 @@
             ? `We can't wait to celebrate with you. Attending: ${d.pax} ${Number(d.pax) === 1 ? 'person' : 'people'}.`
             : "We're sorry you can't make it, and we are grateful for your prayers.";
           noteEl.textContent = !API
-            ? 'Your reply is saved on this device. Please also send it via WhatsApp so Kevin & Lala receive it.'
+            ? 'Your reply is saved on this device.'
             : d.synced ? 'Your reply has been sent to Kevin & Lala \u2713'
             : 'Saved on this device, but not sent yet. Please check your connection and try again.';
           retryBtn.classList.toggle('hidden', !(API && !d.synced));
-          waBtn.classList.toggle('hidden', !(!API || EVENT.waNumber));
-          if (!waBtn.classList.contains('hidden')) waBtn.href = waLink(d);
         }
 
         async function postRsvp(d) {
@@ -2389,7 +2376,7 @@
           d.submitted = true; d.savedAt = new Date().toISOString();
           save(d); render(d);
           if (!storageOk) showToast('Saved for this visit only — your browser blocks storage.');
-          if (API) syncRsvp(); else { showToast('RSVP saved. Please also send it via WhatsApp.'); loadWall(true); }
+          if (API) syncRsvp(); else { showToast('RSVP saved on this device.'); loadWall(true); }
         });
 
         $r('rsvp-edit-btn').addEventListener('click', () => {
