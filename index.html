@@ -1948,7 +1948,7 @@
     title: 'Holy Matrimony of Kevin & Lala',
     description: 'Holy Matrimony of Kevin Seagal Kristian & Lala Berlianty Waruwu at GBI Pondok Gede Plaza.',
     location: 'GBI Pondok Gede Plaza, Ruko Pondok Gede Plaza Blok E No. 23-25, Jl. Raya Pondok Gede No. 2, Jatiwaringin, Bekasi',
-    rsvpUrl: 'https://script.google.com/macros/s/AKfycby4W6MJAKGMH-7wvS72_NA8vyzlLEUJA3PnaUtxwAOdT0_rE0lU6YO699fKOcLS_J4e/exec', // Web App Apps Script (RSVP & ucapan)
+    rsvpUrl: 'https://script.google.com/macros/s/AKfycbzyOvLBX9m11aZIS_SOGO_aG8D4ka3iXjXuB7lwewSM61M0i04fCV_qDxx-6_vSX6Zg/exec', // Web App Apps Script (RSVP & ucapan)
   };
   document.addEventListener('DOMContentLoaded', () => {
       const mainEl = document.querySelector('main');
@@ -2436,18 +2436,115 @@
             if (a < 86400) return rtf.format(Math.round(s / 3600), 'hour');
             return rtf.format(Math.round(s / 86400), 'day');
           };
+          const navWrap = $r('wish-carousel-nav');
+          const counterEl = $r('wish-counter');
+          const prevBtn = $r('wish-prev');
+          const nextBtn = $r('wish-next');
+          let carouselIdx = 0;
+          let autoSlideTimer = null;
+          let userInteracting = false;
+          let resumeSlideTimeout = null;
+          let programmaticScroll = false;
+
+          const updateCarouselUI = () => {
+            const slides = list.children;
+            const totalSlides = slides.length;
+            if (navWrap) navWrap.classList.toggle('hidden', totalSlides <= 1);
+            if (counterEl && totalSlides > 0) {
+              counterEl.textContent = `${Math.min(carouselIdx + 1, totalSlides)} / ${totalSlides}`;
+            }
+          };
+
+          const goToSlide = (idx, smooth = true) => {
+            const slides = list.children;
+            if (!slides.length) return;
+            carouselIdx = ((idx % slides.length) + slides.length) % slides.length;
+            const target = slides[carouselIdx];
+            const leftPos = target.offsetLeft - (list.clientWidth - target.offsetWidth) / 2;
+            programmaticScroll = true;
+            list.scrollTo({ left: Math.max(0, leftPos), behavior: smooth ? 'smooth' : 'auto' });
+            updateCarouselUI();
+            setTimeout(() => { programmaticScroll = false; }, 550);
+          };
+
+          const stopAutoScroll = () => {
+            if (autoSlideTimer) {
+              clearInterval(autoSlideTimer);
+              autoSlideTimer = null;
+            }
+          };
+
+          const startAutoScroll = () => {
+            stopAutoScroll();
+            if (list.children.length <= 1) return;
+            autoSlideTimer = setInterval(() => {
+              if (!userInteracting && !document.hidden) {
+                goToSlide(carouselIdx + 1, true);
+              }
+            }, 3800);
+          };
+
+          const pauseOnUserScroll = (autoResume = true) => {
+            userInteracting = true;
+            stopAutoScroll();
+            clearTimeout(resumeSlideTimeout);
+            if (autoResume) {
+              resumeSlideTimeout = setTimeout(() => {
+                userInteracting = false;
+                startAutoScroll();
+              }, 5000);
+            }
+          };
+
+          list.addEventListener('touchstart', () => pauseOnUserScroll(true), { passive: true });
+          list.addEventListener('pointerdown', () => pauseOnUserScroll(true), { passive: true });
+          list.addEventListener('wheel', () => pauseOnUserScroll(true), { passive: true });
+          list.addEventListener('mouseenter', () => pauseOnUserScroll(false));
+          list.addEventListener('mouseleave', () => {
+            userInteracting = false;
+            startAutoScroll();
+          });
+
+          list.addEventListener('scroll', () => {
+            const slides = Array.from(list.children);
+            if (!slides.length) return;
+            if (!programmaticScroll) {
+              pauseOnUserScroll(true);
+            }
+            const center = list.scrollLeft + list.clientWidth / 2;
+            let closest = 0;
+            let minDiff = Infinity;
+            slides.forEach((sl, i) => {
+              const slCenter = sl.offsetLeft + sl.offsetWidth / 2;
+              const diff = Math.abs(center - slCenter);
+              if (diff < minDiff) { minDiff = diff; closest = i; }
+            });
+            if (closest !== carouselIdx) {
+              carouselIdx = closest;
+              updateCarouselUI();
+            }
+          }, { passive: true });
+
+          if (prevBtn) prevBtn.addEventListener('click', () => { pauseOnUserScroll(true); goToSlide(carouselIdx - 1, true); });
+          if (nextBtn) nextBtn.addEventListener('click', () => { pauseOnUserScroll(true); goToSlide(carouselIdx + 1, true); });
+
           const card = (it) => {
             const li = document.createElement('li');
-            li.className = 'rounded-2xl border border-antiqueGold/40 bg-ivoryCard/90 px-4 py-3 text-left';
+            li.className = 'wish-carousel-slide rounded-2xl border border-antiqueGold/45 bg-ivoryCard/95 px-4 py-3.5 text-left shadow-sm';
+            const topWrap = document.createElement('div');
             const head = document.createElement('div'); head.className = 'flex items-center justify-between gap-2';
             const nm = document.createElement('span'); nm.className = 'font-display text-[17px] font-semibold text-espresso truncate'; nm.textContent = it.name;
             const yes = it.attend === 'yes';
             const bd = document.createElement('span');
             bd.className = 'shrink-0 px-2 py-0.5 rounded-full border text-[9.5px] font-eyebrow uppercase tracking-[0.1em] ' + (yes ? 'bg-powderBlue/30 border-antiqueGold/60 text-deepGold' : 'bg-blushPink/30 border-antiqueGold/40 text-espressoMuted');
             bd.textContent = yes ? 'Attending' : "Can't attend";
-            head.append(nm, bd); li.appendChild(head);
-            if (it.msg) { const p = document.createElement('p'); p.className = 'mt-1 font-editorial text-[13px] leading-relaxed text-espresso whitespace-pre-line break-words'; p.textContent = it.msg; li.appendChild(p); }
-            const tm = document.createElement('p'); tm.className = 'mt-1 font-eyebrow text-[9px] uppercase tracking-[0.14em] text-espressoMuted/80'; tm.textContent = ago(it.ts);
+            head.append(nm, bd); topWrap.appendChild(head);
+            const p = document.createElement('p');
+            p.className = 'mt-1.5 font-editorial text-[13px] leading-relaxed text-espresso whitespace-pre-line break-words ' + (it.msg ? '' : 'italic text-espressoMuted');
+            p.textContent = it.msg || (yes ? 'Joyfully attending the Holy Matrimony.' : 'Sending warm prayers and best wishes.');
+            topWrap.appendChild(p);
+            li.appendChild(topWrap);
+            const tm = document.createElement('p'); tm.className = 'mt-2 font-eyebrow text-[9px] uppercase tracking-[0.14em] text-espressoMuted/80'; tm.textContent = ago(it.ts);
             li.appendChild(tm);
             return li;
           };
@@ -2455,19 +2552,21 @@
             let offset = 0, busy = false;
             loadWall = async (reset) => {
               if (busy) return; busy = true;
-              if (reset) offset = 0;
+              if (reset) { offset = 0; carouselIdx = 0; }
               try {
                 const u = new URL(API);
                 u.searchParams.set('action', 'list'); u.searchParams.set('limit', '20'); u.searchParams.set('offset', String(offset));
                 const r = await (await fetch(u.toString())).json();
                 if (r.status !== 'success') throw new Error(r.status);
-                if (reset) list.replaceChildren();
+                if (reset) { list.replaceChildren(); list.scrollLeft = 0; }
                 r.items.forEach((it) => list.appendChild(card(it)));
                 offset += r.items.length;
                 moreBtn.classList.toggle('hidden', offset >= r.total);
                 emptyEl.classList.toggle('hidden', r.total > 0);
-                totalsEl.textContent = r.total ? `${r.attendingGuests} guests attending \u00b7 ${r.declined} unable to attend` : '';
+                totalsEl.textContent = r.total ? `${r.attendingGuests} guests attending · ${r.declined} unable to attend` : '';
                 wErr.classList.add('hidden');
+                updateCarouselUI();
+                startAutoScroll();
               } catch (e) { wErr.classList.remove('hidden'); }
               finally { busy = false; }
             };
@@ -2490,6 +2589,8 @@
             list.replaceChildren(...items.map(card));
             emptyEl.textContent = 'Guest wishes will appear here once the RSVP server is connected.';
             emptyEl.classList.toggle('hidden', items.length > 0);
+            updateCarouselUI();
+            startAutoScroll();
           };
           loadWall(true);
           }
