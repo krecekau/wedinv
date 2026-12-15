@@ -1792,6 +1792,20 @@
         <div id="rsvp-summary" class="hidden text-center space-y-3" aria-live="polite">
           <p id="rsvp-sum-title" class="font-display text-[26px] font-medium text-espresso"></p>
           <p id="rsvp-sum-body" class="font-editorial text-[13.5px] leading-relaxed text-espressoMuted"></p>
+
+          <!-- KARTU TIKET QR CHECK-IN OTOMATIS -->
+          <div id="rsvp-qr-ticket" class="hidden mx-auto mt-3 max-w-[260px] rounded-2xl border border-antiqueGold/65 bg-ivoryCard p-4 shadow-sm">
+            <p class="font-eyebrow text-[9.5px] uppercase tracking-[0.2em] text-deepGold font-semibold">Entry Pass &bull; QR Code</p>
+            <div class="mt-2.5 mx-auto w-[176px] h-[176px] rounded-xl border border-antiqueGold/40 bg-ivory p-2 flex items-center justify-center">
+              <img id="rsvp-qr-img" src="" alt="Your Wedding Entry QR Code" class="w-full h-full object-contain" />
+            </div>
+            <p id="rsvp-qr-id" class="mt-2 font-eyebrow text-[11px] font-semibold tracking-[0.18em] text-espresso"></p>
+            <p class="mt-1 font-editorial italic text-[11px] leading-snug text-espressoMuted">Please save or screenshot this QR code for check-in at the venue.</p>
+            <a id="rsvp-qr-download" href="#" download="Wedding-QR-Pass.png" target="_blank" rel="noopener noreferrer" class="mt-2.5 inline-flex items-center justify-center gap-1.5 min-h-[36px] px-4 py-1.5 rounded-full bg-powderBlue/35 hover:bg-powderBlue/50 border border-antiqueGold/75 font-editorial text-[12px] font-medium text-espresso transition">
+              <span>Save QR Pass</span>
+            </a>
+          </div>
+
           <p id="rsvp-sum-note" class="font-editorial italic text-[11.5px] leading-relaxed text-espressoMuted"></p>
           <button type="button" id="rsvp-retry-btn" class="hidden w-full min-h-[48px] px-5 py-3 rounded-full bg-powderBlue/35 hover:bg-powderBlue/50 active:scale-[0.985] border border-antiqueGold text-espresso font-editorial text-[14px] font-medium shadow-pill transition inline-flex items-center justify-center">Try sending again</button>
           <button type="button" id="rsvp-edit-btn" class="font-editorial text-[12.5px] text-deepGold underline underline-offset-2">Edit my RSVP</button>
@@ -2321,10 +2335,28 @@
           $r('rsvp-sum-body').textContent = yes
             ? `We can't wait to celebrate with you. Attending: ${d.pax} ${Number(d.pax) === 1 ? 'person' : 'people'}.`
             : "We're sorry you can't make it, and we are grateful for your prayers.";
+          const qrTicket = $r('rsvp-qr-ticket');
+          const qrImg = $r('rsvp-qr-img');
+          const qrIdEl = $r('rsvp-qr-id');
+          const qrDl = $r('rsvp-qr-download');
+          if (qrTicket && qrImg && qrIdEl) {
+            if (yes && d.synced && d.qrUrl) {
+              qrImg.src = d.qrUrl;
+              qrIdEl.textContent = d.guestId || '';
+              if (qrDl) {
+                qrDl.href = d.qrUrl;
+                qrDl.download = (d.guestId || 'Wedding-QR-Pass') + '.png';
+              }
+              qrTicket.classList.remove('hidden');
+            } else {
+              qrTicket.classList.add('hidden');
+            }
+          }
+
           noteEl.textContent = !API
             ? 'Your reply is saved on this device.'
             : d.synced ? 'Your reply has been sent to Kevin & Lala \u2713'
-            : 'Saved on this device, but not sent yet. Please check your connection and try again.';
+            : 'Generating your entry pass & sending reply...';
           retryBtn.classList.toggle('hidden', !(API && !d.synced));
         }
 
@@ -2347,8 +2379,11 @@
           try {
             const r = await postRsvp(d);
             if (r.status === 'success') {
-              d.synced = true; save(d); render(d); loadWall(true);
-              showToast('RSVP sent. Thank you!');
+              d.synced = true;
+              d.guestId = r.guestId || '';
+              d.qrUrl = r.qrUrl || '';
+              save(d); render(d); loadWall(true);
+              showToast(d.attend === 'yes' && d.qrUrl ? 'RSVP sent! Your QR Entry Pass is ready.' : 'RSVP sent. Thank you!');
             } else showToast('Could not send: ' + (r.message || r.status));
           } catch (e) {
             showToast('No connection. We will retry automatically.');
@@ -2381,7 +2416,7 @@
 
         $r('rsvp-edit-btn').addEventListener('click', () => {
           const d = load() || read();
-          d.submitted = false; save(d); render(d);
+          d.submitted = false; d.synced = false; save(d); render(d);
           nameEl.focus();
         });
         retryBtn.addEventListener('click', syncRsvp);
